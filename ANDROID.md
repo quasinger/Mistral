@@ -38,6 +38,10 @@ Damit Sätze und Antworten ohne Internet vorgelesen werden können, muss Android
 
 Menüname und verfügbare Stimmen unterscheiden sich je nach Android-Version und Gerätehersteller. Wenn keine französische Stimme verfügbar ist, zeigt die Lernreise einen Hinweis an; die übrigen Funktionen bleiben nutzbar.
 
+## Verhalten des Zahlenfelds
+
+Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfeld absichtlich schreibgeschützt und verwendet `inputmode="none"`. Dadurch erscheint die Android-Tastatur nicht; die Eingabe erfolgt ausschließlich über das große Zahlenfeld der App. Auf Desktop-Geräten mit feinem Zeiger bleibt das Feld editierbar. Eine zusätzliche Umschaltung für eine physische Tastatur am Tablet ist derzeit nicht vorgesehen.
+
 ## Testcheckliste für das Zielgerät
 
 | Bereich | Durchzuführender Test | Erwartetes Ergebnis | Ergebnis |
@@ -46,6 +50,7 @@ Menüname und verfügbare Stimmen unterscheiden sich je nach Android-Version und
 | Navigation | Jedes Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen | ☐ |
 | Touch-Bedienung | Alle wichtigen Schaltflächen mit dem Finger bedienen | Keine zu kleinen Ziele, keine Doppel-tap-Zooms | ☐ |
 | Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
+| Android-Tastatur | Das Antwortfeld auf dem Touch-Gerät antippen | Die Systemtastatur erscheint nicht; das App-Zahlenfeld bleibt voll bedienbar | ☐ |
 | Rechenzeit | Eine Aufgabe absichtlich ablaufen lassen | Traurige Animation und Ton erscheinen; danach folgt die nächste Aufgabe | ☐ |
 | Lesen | Satz vorlesen, Antwort vorlesen und Verständnisfrage beantworten | Audio und Erfolgsanimation funktionieren | ☐ |
 | Laute & Silben | Hör-, Vergleichs-, Silben- und Wortbauaufgabe bearbeiten | Audio, Bausteine und Feedback funktionieren | ☐ |
@@ -80,4 +85,4 @@ Menüname und verfügbare Stimmen unterscheiden sich je nach Android-Version und
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v2`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v3`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.

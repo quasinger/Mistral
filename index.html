@@ -53,10 +53,11 @@
 <form id="form" novalidate>
 <label for="answer">Deine Antwort</label>
 <div class="answer-row">
-<input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?" maxlength="3" aria-describedby="feedback">
+<input id="answer" type="text" inputmode="none" pattern="[0-9]*" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?" maxlength="3" aria-describedby="feedback keypad-hint" readonly>
 <button class="check" id="check" type="submit">Prüfen ✓</button>
 </div>
 </form>
+<p class="keypad-hint" id="keypad-hint">Tippe die Ziffern im Zahlenfeld ein.</p>
 <div class="numeric-keypad" id="numeric-keypad" role="group" aria-label="Zahlenfeld">
 <button class="keypad-button" type="button" data-digit="1">1</button>
 <button class="keypad-button" type="button" data-digit="2">2</button>

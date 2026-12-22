@@ -7,6 +7,10 @@
   const audio=window.LernweltAudio;
   const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointer=window.matchMedia('(pointer:coarse)').matches;
+  $('answer').readOnly=coarsePointer;
+  $('answer').inputMode=coarsePointer?'none':'numeric';
+  $('answer').setAttribute('aria-readonly',String(coarsePointer));
   const keypadButtons=root.querySelectorAll('[data-digit], [data-action]');
   function createTasks(){
    const seen=new Set(),list=[];

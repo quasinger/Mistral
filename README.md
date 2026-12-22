@@ -12,7 +12,7 @@ Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css` u
 ## Tablet und Offline
 
 - Für die direkte Offline-Nutzung den **gesamten Projektordner** auf das Tablet übertragen und `index.html` im Browser öffnen. Schriften, Skripte, Styles und Grafiken werden ausschließlich lokal geladen; eine Internetverbindung ist nicht erforderlich.
-- Auf Touch-Geräten und kleinen Bildschirmen erscheint im Rechenspiel ein großes Zahlenfeld mit Ziffern, Löschen, Rücksetzen und Prüfen. Alle anderen Module werden überwiegend über große Schaltflächen bedient.
+- Auf Touch-Geräten und kleinen Bildschirmen erscheint im Rechenspiel ein großes Zahlenfeld mit Ziffern, Löschen, Rücksetzen und Prüfen. Auf Touch-Geräten wird die systemeigene Tastatur durch `readonly` und `inputmode="none"` unterdrückt; die Eingabe erfolgt über das App-Zahlenfeld. Auf Desktop-Geräten mit feinem Zeiger bleibt das Textfeld normal editierbar. Alle anderen Module werden überwiegend über große Schaltflächen bedient.
 - Für eine installierbare Offline-App kann der Ordner über **HTTPS oder localhost** bereitgestellt werden. Nach dem ersten Laden speichert der Service Worker alle Dateien im Cache. Danach kann die App über „Zum Startbildschirm hinzufügen“ auch ohne Netz gestartet werden. Bei direkter Öffnung über `file://` ist kein Service Worker nötig.
 - Für das Offline-Vorlesen muss eine französische Stimme bereits auf dem Tablet installiert sein. Nicht jeder Browser stellt Offline-Stimmen bereit.
 
