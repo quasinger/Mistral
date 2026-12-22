@@ -16,6 +16,8 @@ Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css` u
 - Für eine installierbare Offline-App kann der Ordner über **HTTPS oder localhost** bereitgestellt werden. Nach dem ersten Laden speichert der Service Worker alle Dateien im Cache. Danach kann die App über „Zum Startbildschirm hinzufügen“ auch ohne Netz gestartet werden. Bei direkter Öffnung über `file://` ist kein Service Worker nötig.
 - Für das Offline-Vorlesen muss eine französische Stimme bereits auf dem Tablet installiert sein. Nicht jeder Browser stellt Offline-Stimmen bereit.
 
+Für Android sind PNG- und Maskable-Icons sowie eine eigene Installations- und Testanleitung enthalten: **[ANDROID.md](ANDROID.md)**. Ein Test auf dem eingesetzten Android-Tablet bleibt erforderlich.
+
 ## Vorhandene Module
 
 - **Rechenreise:** Plus und Minus mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten.

@@ -1,0 +1,83 @@
+# Android-Installation und Testanleitung
+
+## Aktueller Kompatibilitätsstand
+
+Die Lernreise ist für ein aktuelles **Chrome auf Android** vorbereitet. Eine garantierte Funktion auf jedem Android-Gerät, in jeder Browserversion oder in jedem WebView kann nicht zugesichert werden. Vor der produktiven Nutzung ist ein Test auf dem eingesetzten Tablet erforderlich.
+
+Für die App-Installation sind jetzt PNG-Icons in **192 × 192** und **512 × 512 Pixeln** sowie ein **Maskable Icon in 512 × 512 Pixeln** enthalten. Das SVG-Icon bleibt als zusätzliche skalierbare Variante erhalten.
+
+## Empfohlene Voraussetzungen
+
+- Aktuelles Android mit aktueller Chrome-Version
+- Bereitstellung des **vollständigen Projektordners über HTTPS**
+- Für französisches Offline-Vorlesen: installierte französische Sprachdaten in Android
+- Kein Build-Schritt und keine externen Laufzeitabhängigkeiten
+
+Die direkte Öffnung über `file://` ist auf Android je nach Browser und Dateimanager eingeschränkt und daher nicht der empfohlene Installationsweg.
+
+## Installation als Offline-App
+
+1. Den vollständigen Projektordner unverändert auf einem statischen HTTPS-Angebot bereitstellen.
+2. `index.html` in Chrome auf dem Android-Tablet öffnen und vollständig laden lassen.
+3. Die Seite einmal neu laden, damit der Service Worker die Seite kontrolliert.
+4. Das Chrome-Menü **⋮** öffnen.
+5. **„App installieren“** oder **„Zum Startbildschirm hinzufügen“** auswählen. Die Bezeichnung hängt von der Chrome-Version ab.
+6. Die Installation bestätigen und die App einmal über das neue Icon starten.
+7. Erst danach den Flugmodus aktivieren und die App erneut öffnen.
+
+Wenn kein Installationspunkt angezeigt wird, müssen HTTPS, Manifest, Icons, Service Worker und Chrome-Version geprüft werden. Ein bloßes Öffnen der HTML-Datei erzeugt nicht automatisch eine installierbare App.
+
+## Französische Offline-Sprachdaten
+
+Damit Sätze und Antworten ohne Internet vorgelesen werden können, muss Android eine französische Stimme bereitstellen. Typischer Weg:
+
+1. Während einer Internetverbindung **Einstellungen → Sprachen & Eingabe → Text-zu-Sprache** öffnen.
+2. Die verwendete Text-to-Speech-Engine auswählen, häufig **Google Text-to-speech**.
+3. **Sprachdaten installieren** öffnen und **Französisch** herunterladen.
+4. In Chrome eine französische Ausgabe testen.
+
+Menüname und verfügbare Stimmen unterscheiden sich je nach Android-Version und Gerätehersteller. Wenn keine französische Stimme verfügbar ist, zeigt die Lernreise einen Hinweis an; die übrigen Funktionen bleiben nutzbar.
+
+## Testcheckliste für das Zielgerät
+
+| Bereich | Durchzuführender Test | Erwartetes Ergebnis | Ergebnis |
+|---|---|---|---|
+| Startseite | App im Hoch- und Querformat öffnen | Alle fünf Modulkacheln sind sichtbar und gut antippbar | ☐ |
+| Navigation | Jedes Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen | ☐ |
+| Touch-Bedienung | Alle wichtigen Schaltflächen mit dem Finger bedienen | Keine zu kleinen Ziele, keine Doppel-tap-Zooms | ☐ |
+| Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
+| Rechenzeit | Eine Aufgabe absichtlich ablaufen lassen | Traurige Animation und Ton erscheinen; danach folgt die nächste Aufgabe | ☐ |
+| Lesen | Satz vorlesen, Antwort vorlesen und Verständnisfrage beantworten | Audio und Erfolgsanimation funktionieren | ☐ |
+| Laute & Silben | Hör-, Vergleichs-, Silben- und Wortbauaufgabe bearbeiten | Audio, Bausteine und Feedback funktionieren | ☐ |
+| Satzbau | Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft | ☐ |
+| Zahlen | Auswahl-, Größen- und Geometrieaufgaben beantworten | Aufgaben und Feedback funktionieren ohne obligatorisches Audio | ☐ |
+| Ton-Schalter | Ton aus- und wieder einschalten | Toneffekte und Sprachausgabe reagieren korrekt | ☐ |
+| Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Startseite und alle lokalen Dateien laden ohne Netz | ☐ |
+| Offline-Module | Im Flugmodus jedes Modul öffnen | Keine fehlenden Skripte, Styles oder Grafiken | ☐ |
+| Offline-Sprache | Französischen Satz und eine Antwort im Flugmodus anhören | Installierte französische Stimme funktioniert oder Hinweis erscheint | ☐ |
+| App-Darstellung | App über das Startbildschirm-Icon starten | Eigener Name, passendes Icon und Standalone-Darstellung | ☐ |
+
+## Testprotokoll
+
+| Feld | Eintrag |
+|---|---|
+| Datum |  |
+| Gerät und Hersteller |  |
+| Android-Version |  |
+| Chrome-Version |  |
+| Getesteter Commit |  |
+| Testperson |  |
+| Installation erfolgreich | ☐ Ja ☐ Nein |
+| Offline-Start erfolgreich | ☐ Ja ☐ Nein |
+| Französische Offline-Stimme | ☐ Ja ☐ Nein ☐ Nicht verfügbar |
+| Gesamtergebnis | ☐ Bestanden ☐ Mit Einschränkungen ☐ Nicht bestanden |
+
+**Festgestellte Probleme und Schritte zur Reproduktion:**
+
+1. Noch nicht ausgefüllt
+2. Noch nicht ausgefüllt
+3. Noch nicht ausgefüllt
+
+## Hinweis für spätere Veröffentlichungen
+
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v2`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.

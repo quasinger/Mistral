@@ -1,10 +1,13 @@
-const CACHE='lernreise-v1';
+const CACHE='lernreise-v2';
 const ASSETS=[
  './',
  './index.html',
  './styles.css',
  './manifest.webmanifest',
  './icon.svg',
+ './icon-192.png',
+ './icon-512.png',
+ './icon-maskable-512.png',
  './js/registry.js',
  './js/audio.js',
  './js/exercise-module.js',
