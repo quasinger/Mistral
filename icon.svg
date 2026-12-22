@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Lernreise</title>
+<rect width="512" height="512" rx="112" fill="#fffbed"/>
+<rect x="32" y="32" width="448" height="448" rx="96" fill="#276751"/>
+<path d="M256 86l48 97 107 16-77 75 18 107-96-51-96 51 18-107-77-75 107-16z" fill="#ffdb70" stroke="#fffbed" stroke-width="12" stroke-linejoin="round"/>
+<path d="M256 190v122M195 251h122" fill="none" stroke="#24483f" stroke-width="22" stroke-linecap="round"/>
+</svg>
