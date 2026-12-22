@@ -89,12 +89,12 @@
 <div class="reading-layout">
 <section class="welcome reading-welcome arrive">
 <div class="eyebrow">Französisch · CE1</div>
-<h1>Lis et<br><span>découvre !</span></h1>
-<p class="intro">Lies kleine französische Sätze, höre sie dir an und entdecke ihre Bedeutung.</p>
+<h1 lang="fr">Lis et<br><span>découvre !</span></h1>
+<p class="intro">Lies oder höre kleine französische Sätze und beantworte danach die Verständnisfrage.</p>
 <div class="reading-mascot" aria-hidden="true">📖</div>
 </section>
 <section class="game reading-card arrive" aria-label="Französische Leseübungen" style="animation-delay:.1s">
-<div class="game-top"><span id="reading-count">Satz 1 von 8</span><span class="level">CE1</span></div>
+<div class="game-top"><span id="reading-count">Satz 1 von 8</span><span class="score" id="reading-score">✓ 0/8</span><span class="level">CE1</span></div>
 <div class="progress" id="reading-progress" aria-label="Satz 1 von 8"></div>
 <div class="reading-emoji" id="reading-emoji" aria-hidden="true">🐱</div>
 <p class="task-label">Lies den französischen Satz</p>
@@ -105,9 +105,20 @@
 </div>
 <p class="translation" id="reading-translation" hidden></p>
 <p class="feedback" id="reading-status" role="status" aria-live="polite"></p>
+<section class="comprehension" aria-labelledby="question-text">
+<p class="task-label">Verständnisfrage – wähle die passende Antwort</p>
+<h2 class="question-text" id="question-text" lang="fr"></h2>
+<div class="answer-options" id="answer-options"></div>
+<p class="feedback question-feedback" id="question-feedback" role="status" aria-live="polite"></p>
+</section>
 <div class="skip-row">
 <button class="skip" id="reading-prev" type="button">← Zurück</button>
 <button class="check next-button" id="reading-next" type="button">Weiter →</button>
+</div>
+<div class="completion" id="reading-completion" hidden>
+<strong>Alle Sätze geschafft! 🎉</strong>
+<p id="completion-text"></p>
+<button class="restart" id="reading-restart" type="button">Noch einmal üben</button>
 </div>
 <p class="tip">Die Aussprache verwendet eine französische Browser-Stimme, sofern dein Gerät eine anbietet.</p>
 </section>
