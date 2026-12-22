@@ -81,6 +81,9 @@ window.LernweltAudio=(()=>{
  function playTimeout(){
   playNotes([392,329.63,261.63],.22,.38,.12,'triangle');
  }
+ function playWrong(){
+  playNotes([329.63,277.18],.09,.16,.08,'triangle');
+ }
  function playPreview(){
   playNotes([659.25,880],.09,.18,.1,'sine');
  }
@@ -118,7 +121,7 @@ window.LernweltAudio=(()=>{
  document.addEventListener('pointerdown',unlock,{once:true});
  document.addEventListener('keydown',unlock,{once:true});
  return{
-  toggle,setEnabled,onChange,playSuccess,playTimeout,playPreview,speak,cancelSpeech,
+  toggle,setEnabled,onChange,playSuccess,playTimeout,playWrong,playPreview,speak,cancelSpeech,
   hasFrenchVoice,isEnabled:()=>enabled,speechSupported
  };
 })();

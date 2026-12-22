@@ -52,6 +52,7 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
 | Android-Tastatur | Das Antwortfeld auf dem Touch-Gerät antippen | Die Systemtastatur erscheint nicht; das App-Zahlenfeld bleibt voll bedienbar | ☐ |
 | Rechenzeit | Eine Aufgabe absichtlich ablaufen lassen | Traurige Animation und Ton erscheinen; danach folgt die nächste Aufgabe | ☐ |
+| Falsche Antwort | Im Rechenspiel eine falsche Zahl eingeben | Gelbe Hinweiskarte, Schütteln, Warning-Ton und optional Vibration sind deutlich wahrnehmbar | ☐ |
 | Lesen | Satz vorlesen, Antwort vorlesen und Verständnisfrage beantworten | Audio und Erfolgsanimation funktionieren | ☐ |
 | Laute & Silben | Hör-, Vergleichs-, Silben- und Wortbauaufgabe bearbeiten | Audio, Bausteine und Feedback funktionieren | ☐ |
 | Satzbau | Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft | ☐ |
@@ -85,4 +86,4 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v3`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v4`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.

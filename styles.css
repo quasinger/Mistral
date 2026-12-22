@@ -60,6 +60,8 @@ input::placeholder{color:#9daa9b}
 .check{border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:900;padding:0 22px;font-size:16px}
 .feedback{min-height:57px;display:flex;align-items:center;justify-content:center;text-align:center;margin:8px 0;font-size:15px;font-weight:800;line-height:1.4}
 .feedback.error{color:#a34329}
+.feedback.wrong{justify-content:flex-start;min-height:72px;padding:14px 16px;border:3px solid #d88a2d;border-radius:18px;background:#fff3d6;color:#7a4612;font-size:18px;line-height:1.35;text-align:left;animation:feedback-pop .3s ease}
+#answer.wrong-answer{border-color:#d88a2d;background:#fff3d6;animation:wrong-shake .42s ease}
 .feedback.success{color:var(--green)}
 .skip-row{border-top:1px solid #e0e6da;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .skip{border:1px solid #a7b8a5;background:transparent;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:800;font-size:14px}
@@ -133,6 +135,8 @@ footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-con
 @keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(10px) rotate(3deg)}}
 @keyframes exercise-pop{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes feedback-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes wrong-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 @keyframes celebration-pop{from{opacity:0;transform:scale(.75) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes star-spin{0%{opacity:0;transform:scale(.2) rotate(-35deg)}65%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes confetti-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--rotation)) scale(1)}}

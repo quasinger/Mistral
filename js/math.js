@@ -24,8 +24,23 @@
    return list;
   }
   function feedback(text,type=''){
-   $('feedback').textContent=text;
+   const wrong=type==='wrong';
+   $('feedback').textContent=(wrong?'🤔 ':'')+text;
    $('feedback').className='feedback '+type;
+   $('feedback').setAttribute('role',wrong?'alert':'status');
+   $('feedback').setAttribute('aria-live',wrong?'assertive':'polite');
+  }
+  function clearWrongHighlight(){
+   $('answer').className='';
+  }
+  function highlightWrongAnswer(){
+   const input=$('answer');
+   input.className='';
+   void input.offsetWidth;
+   input.className='wrong-answer';
+   try{
+    if(window.navigator&&typeof window.navigator.vibrate==='function')window.navigator.vibrate(40);
+   }catch{}
   }
   function updateScore(){
    $('score').textContent=`★ ${stars} ${stars===1?'Stern':'Sterne'}`;
@@ -75,7 +90,7 @@
    $('task-number').textContent=`Aufgabe ${index+1} von ${total}`;
    const t=tasks[index];
    $('equation').textContent=`${t.a} ${t.op} ${t.b} = ?`;
-   $('answer').value='';
+   $('answer').value='';clearWrongHighlight();
    startCountdown();
   }
   function showCelebration(){
@@ -122,12 +137,14 @@
   root.querySelectorAll('[data-digit]').forEach(button=>button.addEventListener('click',()=>{
    if(celebrating||transitioning||index>=total)return;
    if(Date.now()>=deadline){handleTimeout();return;}
+   clearWrongHighlight();
    const value=($('answer').value+button.dataset.digit).replace(/^0+(?=\d)/,'');
    if(value.length<=3)$('answer').value=value;
   }));
   root.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
    if(celebrating||transitioning||index>=total)return;
    if(Date.now()>=deadline){handleTimeout();return;}
+   clearWrongHighlight();
    const action=button.dataset.action;
    if(action==='clear')$('answer').value='';
    if(action==='backspace')$('answer').value=$('answer').value.slice(0,-1);
@@ -136,6 +153,8 @@
     else $('form').dispatchEvent(new Event('submit',{cancelable:true}));
    }
   }));
+  $('answer').addEventListener('input',clearWrongHighlight);
+  $('answer').addEventListener('animationend',clearWrongHighlight);
   $('form').addEventListener('submit',event=>{
    event.preventDefault();
    if(celebrating||transitioning||index>=total)return;
@@ -147,7 +166,8 @@
    if(Number(value)===tasks[index].result){
     celebrateCorrectAnswer();
    }else{
-    feedback('Noch nicht ganz. Versuch es noch einmal!','error');
+    feedback('Noch nicht ganz! Schau genau hin und versuch es noch einmal.','wrong');
+    highlightWrongAnswer();audio.playWrong();
     $('answer').focus();$('answer').select();
    }
   });
