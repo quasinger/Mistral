@@ -1,51 +1,12 @@
 (()=>{
- const sentences=[
-  {
-   text:'Le chat dort sur le tapis.',translation:'Die Katze schläft auf dem Teppich.',emoji:'🐱',
-   question:'Où dort le chat ?',answers:['Dans le jardin.','Sur le tapis.','Sur la chaise.'],correct:1,
-   hint:'Achte auf den Ort, an dem die Katze schläft.',explanation:'Im Text steht: « Le chat dort sur le tapis ».'
-  },
-  {
-   text:'Léa lit une histoire dans sa chambre.',translation:'Léa liest eine Geschichte in ihrem Zimmer.',emoji:'📚',
-   question:'Que fait Léa ?',answers:['Elle regarde la télé.','Elle joue avec une balle.','Elle lit une histoire.'],correct:2,
-   hint:'Achte darauf, was Léa in ihrem Zimmer macht.',explanation:'Im Text steht: « Léa lit une histoire ».'
-  },
-  {
-   text:'Nous allons à l’école à pied.',translation:'Wir gehen zu Fuß zur Schule.',emoji:'🏫',
-   question:'Comment allons-nous à l’école ?',answers:['À pied.','En voiture.','À vélo.'],correct:0,
-   hint:'Achte auf die Angabe, wie ihr zur Schule kommt.',explanation:'Im Text steht: « à pied ».'
-  },
-  {
-   text:'Le petit chien joue avec une balle rouge.',translation:'Der kleine Hund spielt mit einem roten Ball.',emoji:'🐶',
-   question:'De quelle couleur est la balle ?',answers:['Bleue.','Verte.','Rouge.'],correct:2,
-   hint:'Achte auf die Farbe des Balls.',explanation:'Im Text steht: « une balle rouge ».'
-  },
-  {
-   text:'Maman prépare une soupe avec des légumes.',translation:'Mama bereitet eine Suppe mit Gemüse zu.',emoji:'🥣',
-   question:'Qui prépare la soupe ?',answers:['Le chat.','Maman.','Mon frère.'],correct:1,
-   hint:'Achte darauf, wer die Suppe zubereitet.',explanation:'Im Text steht: « Maman prépare une soupe ».'
-  },
-  {
-   text:'Les oiseaux chantent dans les arbres.',translation:'Die Vögel singen in den Bäumen.',emoji:'🐦',
-   question:'Où chantent les oiseaux ?',answers:['Dans les arbres.','Sur le tapis.','Dans la soupe.'],correct:0,
-   hint:'Achte auf den Ort, an dem die Vögel singen.',explanation:'Im Text steht: « dans les arbres ».'
-  },
-  {
-   text:'Mon frère range ses livres sur l’étagère.',translation:'Mein Bruder räumt seine Bücher ins Regal.',emoji:'📖',
-   question:'Que range mon frère ?',answers:['Ses jouets.','Ses chaussures.','Ses livres.'],correct:2,
-   hint:'Achte darauf, welche Gegenstände der Bruder aufräumt.',explanation:'Im Text steht: « range ses livres ».'
-  },
-  {
-   text:'Après la pluie, nous voyons un arc-en-ciel.',translation:'Nach dem Regen sehen wir einen Regenbogen.',emoji:'🌈',
-   question:'Que voyons-nous après la pluie ?',answers:['Une balle rouge.','Un arc-en-ciel.','Un oiseau.'],correct:1,
-   hint:'Achte darauf, was nach dem Regen zu sehen ist.',explanation:'Im Text steht: « nous voyons un arc-en-ciel ».'
-  }
- ];
+ const sentences=window.FrenchSentences;
  function mount(root){
-  let index=0,speaking=false;
+  let index=0,activeSpeech=null,celebrationTimer;
   let states=[];
   const $=id=>root.querySelector(`#${id}`);
   const audio=window.LernweltAudio;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
   function freshStates(){
    return sentences.map(()=>({solved:false,firstTry:false,attempts:0,wrong:new Set()}));
   }
@@ -55,22 +16,35 @@
   function firstTryCount(){
    return states.filter(state=>state.firstTry).length;
   }
-  function setSpeaking(value){
-   speaking=value;
-   $('read-sentence').textContent=value?'■ Stopp':'▶ Vorlesen';
-   $('read-sentence').className='read-button'+(value?' speaking':'');
+  function updateSpeechButtons(){
+   const supported=audio.isEnabled()&&audio.speechSupported;
+   $('read-sentence').disabled=!supported;
+   $('read-sentence').textContent=activeSpeech==='sentence'?'■ Stopp':'▶ Vorlesen';
+   $('read-sentence').className='read-button'+(activeSpeech==='sentence'?' speaking':'');
+   sentences[index].answers.forEach((answer,i)=>{
+    const button=$(`answer-listen-${i}`);
+    if(!button)return;
+    const active=activeSpeech===`answer:${i}`;
+    button.disabled=!supported;
+    button.textContent=active?'■ Stopp':'🔊 Anhören';
+    button.className='answer-listen'+(active?' speaking':'');
+    button.setAttribute('aria-label',active?`Vorlesen der Antwort ${i+1} stoppen`:`Antwort ${i+1} vorlesen: ${answer}`);
+   });
+  }
+  function setSpeech(value){
+   activeSpeech=value;updateSpeechButtons();
   }
   function updateAudioState(enabled){
-   $('read-sentence').disabled=!enabled||!audio.speechSupported;
+   if(!enabled){audio.cancelSpeech();activeSpeech=null;}
+   updateSpeechButtons();
    if(!enabled){
-    audio.cancelSpeech();setSpeaking(false);
-    $('reading-status').textContent='Ton ist aus. Schalte oben den Ton ein, um den Satz zu hören.';
+    $('reading-status').textContent='Ton ist aus. Schalte oben den Ton ein, um Sätze und Antworten zu hören.';
     $('reading-status').className='feedback error';
    }else if(!audio.speechSupported){
     $('reading-status').textContent='Vorlesen wird von diesem Browser nicht unterstützt.';
     $('reading-status').className='feedback error';
-   }else if(!speaking){
-    $('reading-status').textContent='Klicke auf „Vorlesen“, um den Satz zu hören.';
+   }else if(!activeSpeech){
+    $('reading-status').textContent='Klicke auf „Vorlesen“ oder höre dir eine Antwort an.';
     $('reading-status').className='feedback';
    }
   }
@@ -92,17 +66,80 @@
    $('reading-completion').hidden=!complete;
    if(complete)$('completion-text').textContent=`Du hast ${firstTryCount()} von ${sentences.length} Fragen beim ersten Versuch richtig beantwortet.`;
   }
+  function hideCelebration(){
+   clearTimeout(celebrationTimer);
+   $('reading-celebration').hidden=true;
+   $('reading-confetti').replaceChildren();
+  }
+  function showCelebration(){
+   hideCelebration();
+   $('reading-celebration').hidden=false;
+   audio.playSuccess();
+   if(!reducedMotion.matches){
+    const colors=['#ffdb70','#ee9475','#276751','#94b793','#bb651e'];
+    $('reading-confetti').replaceChildren(...Array.from({length:28},()=>{
+     const piece=document.createElement('span');
+     piece.className='confetti-piece';
+     piece.style.setProperty('--x',`${random(-180,180)}px`);
+     piece.style.setProperty('--y',`${random(-170,240)}px`);
+     piece.style.setProperty('--rotation',`${random(-420,420)}deg`);
+     piece.style.setProperty('--delay',`${random(0,150)/1000}s`);
+     piece.style.setProperty('--color',colors[random(0,colors.length-1)]);
+     return piece;
+    }));
+   }
+   celebrationTimer=setTimeout(hideCelebration,reducedMotion.matches?1000:1500);
+  }
+  function toggleAnswerSpeech(i){
+   const key=`answer:${i}`;
+   if(activeSpeech===key){
+    audio.cancelSpeech();setSpeech(null);
+    $('reading-status').textContent='Vorlesen gestoppt.';
+    $('reading-status').className='feedback';
+    return;
+   }
+   const started=audio.speak(sentences[index].answers[i],{
+    rate:.85,
+    onStart:()=>setSpeech(key),
+    onEnd:()=>{
+     if(activeSpeech!==key)return;
+     setSpeech(null);
+     $('reading-status').textContent='Die Antwort wurde vorgelesen.';
+     $('reading-status').className='feedback success';
+    },
+    onError:()=>{
+     if(activeSpeech!==key)return;
+     setSpeech(null);
+     $('reading-status').textContent='Die Antwort konnte nicht vorgelesen werden.';
+     $('reading-status').className='feedback error';
+    }
+   });
+   if(!started){
+    setSpeech(null);
+    $('reading-status').textContent='Die Antwort kann gerade nicht vorgelesen werden.';
+    $('reading-status').className='feedback error';
+    return;
+   }
+   setSpeech(key);
+   $('reading-status').textContent=audio.hasFrenchVoice()?'Die Antwort wird auf Französisch vorgelesen.':'Keine französische Stimme gefunden. Die Aussprache kann abweichen.';
+   $('reading-status').className='feedback';
+  }
   function renderOptions(){
    const sentence=sentences[index],state=states[index];
    $('question-text').textContent=sentence.question;
    $('answer-options').replaceChildren(...sentence.answers.map((answer,i)=>{
+    const row=document.createElement('div');row.className='answer-choice';
     const button=document.createElement('button');
     button.type='button';button.className='answer-option';button.textContent=answer;button.lang='fr';
     if(state.wrong.has(i))button.className+=' wrong';
     if(state.solved&&i===sentence.correct)button.className+=' correct';
     button.disabled=state.solved||state.wrong.has(i);
     button.addEventListener('click',()=>answerQuestion(i));
-    return button;
+    const listen=document.createElement('button');
+    listen.id=`answer-listen-${i}`;listen.type='button';listen.className='answer-listen';
+    listen.addEventListener('click',()=>toggleAnswerSpeech(i));
+    row.append(button,listen);
+    return row;
    }));
    if(state.solved){
     $('question-feedback').textContent=`Richtig! ${sentence.explanation}`;
@@ -114,19 +151,21 @@
     $('question-feedback').textContent='Lies oder höre den Satz und wähle eine Antwort.';
     $('question-feedback').className='feedback question-feedback';
    }
+   updateSpeechButtons();
   }
   function answerQuestion(selected){
    const sentence=sentences[index],state=states[index];
    if(state.solved||state.wrong.has(selected))return;
+   audio.cancelSpeech();activeSpeech=null;
    if(selected===sentence.correct){
     state.solved=true;state.firstTry=state.attempts===0;
-    updateScore();updateProgress();updateCompletion();renderOptions();
+    updateScore();updateProgress();updateCompletion();renderOptions();showCelebration();
    }else{
     state.attempts++;state.wrong.add(selected);renderOptions();
    }
   }
   function render(){
-   audio.cancelSpeech();setSpeaking(false);
+   hideCelebration();audio.cancelSpeech();activeSpeech=null;
    const sentence=sentences[index];
    $('reading-count').textContent=`Satz ${index+1} von ${sentences.length}`;
    $('french-sentence').textContent=sentence.text;
@@ -141,35 +180,36 @@
    updateAudioState(audio.isEnabled());
   }
   $('read-sentence').addEventListener('click',()=>{
-   if(speaking){
-    audio.cancelSpeech();setSpeaking(false);
+   if(activeSpeech==='sentence'){
+    audio.cancelSpeech();setSpeech(null);
     $('reading-status').textContent='Vorlesen gestoppt.';
     $('reading-status').className='feedback';
     return;
    }
    const started=audio.speak(sentences[index].text,{
     rate:.82,
-    onStart:()=>setSpeaking(true),
+    onStart:()=>setSpeech('sentence'),
     onEnd:()=>{
-     setSpeaking(false);
+     if(activeSpeech!=='sentence')return;
+     setSpeech(null);
      $('reading-status').textContent='Fertig vorgelesen. Du kannst den Satz noch einmal anhören.';
      $('reading-status').className='feedback success';
     },
     onError:()=>{
-     setSpeaking(false);
+     if(activeSpeech!=='sentence')return;
+     setSpeech(null);
      $('reading-status').textContent='Das Vorlesen hat nicht funktioniert. Bitte versuche es erneut.';
      $('reading-status').className='feedback error';
     }
    });
    if(!started){
-    setSpeaking(false);
+    setSpeech(null);
     $('reading-status').textContent='Der Satz kann gerade nicht vorgelesen werden.';
     $('reading-status').className='feedback error';
     return;
    }
-   const hasFrenchVoice=audio.hasFrenchVoice();
-   setSpeaking(true);
-   $('reading-status').textContent=hasFrenchVoice?'Der Satz wird auf Französisch vorgelesen.':'Keine französische Stimme gefunden. Die Aussprache kann abweichen.';
+   setSpeech('sentence');
+   $('reading-status').textContent=audio.hasFrenchVoice()?'Der Satz wird auf Französisch vorgelesen.':'Keine französische Stimme gefunden. Die Aussprache kann abweichen.';
    $('reading-status').className='feedback';
   });
   $('translate-sentence').addEventListener('click',()=>{
@@ -193,12 +233,12 @@
   const unsubscribe=audio.onChange(updateAudioState);
   render();
   return()=>{
-   unsubscribe();audio.cancelSpeech();
+   unsubscribe();audio.cancelSpeech();hideCelebration();
   };
  }
  window.Lernwelt.register({
   id:'reading',navLabel:'Lesen',title:'Französisch lesen',
-  description:'CE1-Sätze lesen, anhören und Verständnisfragen mit erklärendem Feedback beantworten.',
+  description:'50 CE1-Sätze mit Verständnisfragen, Antwort-Audio und Erfolgsanimationen bearbeiten.',
   icon:'📖',theme:'reading',templateId:'reading-template',mount
  });
 })();

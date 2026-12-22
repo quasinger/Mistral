@@ -12,7 +12,7 @@ Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css` u
 ## Vorhandene Module
 
 - **Rechenreise:** Plus und Minus mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten.
-- **Französisch lesen:** Acht kurze Sätze auf CE1-Niveau mit deutscher Übersetzung, Vorlesen über die französische Browser-Stimme und Verständnisfragen mit erklärendem Feedback. Die Abschlussauswertung zählt gelöste Fragen und richtige Erstversuche.
+- **Französisch lesen:** 50 kurze Sätze auf CE1-Niveau mit deutscher Übersetzung, Vorlesen über die französische Browser-Stimme und Verständnisfragen mit erklärendem Feedback. Auch jede Antwort kann einzeln vorgelesen werden. Richtige Antworten lösen eine Erfolgsanimation mit Melodie aus. Die Abschlussauswertung zählt gelöste Fragen und richtige Erstversuche.
 
 Die Sprachwiedergabe verwendet `SpeechSynthesis` mit `fr-FR`. Ob eine französische Stimme verfügbar ist, hängt vom Browser und vom Betriebssystem ab.
 

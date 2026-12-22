@@ -50,6 +50,8 @@ h1 span:after{content:"";position:absolute;height:10px;background:var(--yellow);
 .progress span{height:8px;flex:1;background:#e8ece3;border-radius:8px}
 .progress span.done{background:var(--green)}
 .progress span.current{background:var(--yellow)}
+#reading-progress{gap:3px}
+#reading-progress span{min-width:2px}
 .task-label{text-align:center;font-weight:800;color:#607568;font-size:14px;margin:0}
 .equation{font:500 clamp(42px,6vw,65px) 'Fredoka',sans-serif;text-align:center;white-space:nowrap;letter-spacing:1px;margin:17px 0 24px}
 label{display:block;font-size:14px;font-weight:800;margin-bottom:9px}
@@ -73,6 +75,9 @@ input::placeholder{color:#9daa9b}
 .comprehension{border-top:1px solid #e0e6da;margin-top:18px;padding-top:18px}
 .question-text{font:500 24px/1.35 'Fredoka',sans-serif;text-align:center;margin:12px 0 16px}
 .answer-options{display:grid;gap:10px}
+.answer-choice{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+.answer-listen{border:1px solid #a7b8a5;background:var(--light-blue);color:var(--blue);border-radius:12px;padding:10px 12px;font-weight:800;white-space:nowrap}
+.answer-listen.speaking{background:var(--blue);color:#fff;border-color:var(--blue)}
 .answer-option{width:100%;border:2px solid #adc0af;background:#fffef7;color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;text-align:left}
 .answer-option:hover:not(:disabled){background:var(--light-blue)}
 .answer-option.wrong{border-color:#a34329;background:#fce4dc;color:#a34329;text-decoration:line-through}
@@ -91,6 +96,7 @@ footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-con
 .trophy{font-size:64px}
 .celebration{position:absolute;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;border-radius:28px;background:#fffbeded;backdrop-filter:blur(3px)}
 .celebration[hidden]{display:none}
+#reading-celebration{position:fixed;border-radius:0;z-index:20}
 .celebration-content{position:relative;z-index:2;display:grid;justify-items:center;gap:8px;text-align:center;padding:25px;border:2px solid var(--ink);border-radius:24px;background:#fff;box-shadow:6px 6px 0 #d9e6cc;animation:celebration-pop .45s both}
 .celebration-content strong{font:500 32px 'Fredoka',sans-serif}
 .celebration-content span{font-weight:800}
@@ -115,5 +121,5 @@ footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-con
 @keyframes sad-face{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(9px) rotate(5deg)}}
 @keyframes teardrop-fall{0%{opacity:0;transform:translateY(-12px)}30%{opacity:1}100%{opacity:0;transform:translateY(150px)}}
 @media(max-width:780px){header{padding:20px;flex-wrap:wrap}.header-actions{gap:8px;margin-left:auto}.sound{padding:8px 10px;font-size:12px}.tag{font-size:11px}.module-nav{padding:14px 20px 0}main{padding:30px 20px}.math-layout,.reading-layout{grid-template-columns:1fr;gap:25px}.welcome{text-align:center}h1{font-size:44px;margin:12px 0}.intro{max-width:none;font-size:16px;margin:12px auto}.landscape{display:none}.reading-mascot{font-size:70px;margin-top:12px}.game{max-width:530px;width:100%;margin:auto;padding:25px}.home-view{min-height:auto}.module-grid{grid-template-columns:1fr;margin-top:25px}.module-card{min-height:0}.eyebrow{font-size:11px}footer{padding:25px 20px;font-size:11px}.equation{font-size:54px}}
-@media(max-width:380px){.equation{font-size:44px}.check{padding:0 13px}.next-button{padding:12px 13px}.game{padding:22px 18px}.logo{font-size:22px}.tag{display:none}.reading-actions{flex-direction:column}.reading-actions button{width:100%}.french-sentence{font-size:30px;min-height:140px}.module-nav{gap:7px}.nav-button{padding:8px 10px;font-size:12px}}
+@media(max-width:380px){.equation{font-size:44px}.check{padding:0 13px}.next-button{padding:12px 13px}.game{padding:22px 18px}.logo{font-size:22px}.tag{display:none}.reading-actions{flex-direction:column}.reading-actions button{width:100%}.answer-choice{grid-template-columns:1fr}.answer-listen{width:100%}.french-sentence{font-size:30px;min-height:140px}.module-nav{gap:7px}.nav-button{padding:8px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

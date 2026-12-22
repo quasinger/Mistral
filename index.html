@@ -94,8 +94,8 @@
 <div class="reading-mascot" aria-hidden="true">📖</div>
 </section>
 <section class="game reading-card arrive" aria-label="Französische Leseübungen" style="animation-delay:.1s">
-<div class="game-top"><span id="reading-count">Satz 1 von 8</span><span class="score" id="reading-score">✓ 0/8</span><span class="level">CE1</span></div>
-<div class="progress" id="reading-progress" aria-label="Satz 1 von 8"></div>
+<div class="game-top"><span id="reading-count">Satz 1 von 50</span><span class="score" id="reading-score">✓ 0/50</span><span class="level">CE1</span></div>
+<div class="progress" id="reading-progress" aria-label="Satz 1 von 50"></div>
 <div class="reading-emoji" id="reading-emoji" aria-hidden="true">🐱</div>
 <p class="task-label">Lies den französischen Satz</p>
 <p class="french-sentence" id="french-sentence" lang="fr" aria-live="polite"></p>
@@ -121,12 +121,21 @@
 <button class="restart" id="reading-restart" type="button">Noch einmal üben</button>
 </div>
 <p class="tip">Die Aussprache verwendet eine französische Browser-Stimme, sofern dein Gerät eine anbietet.</p>
+<div class="celebration" id="reading-celebration" role="status" aria-live="polite" aria-atomic="true" hidden>
+<div class="confetti" id="reading-confetti" aria-hidden="true"></div>
+<div class="celebration-content">
+<div class="celebration-star" aria-hidden="true">★</div>
+<strong>Super gelesen!</strong>
+<span>Die Antwort ist richtig.</span>
+</div>
+</div>
 </section>
 </div>
 </template>
 <script src="js/registry.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/math.js"></script>
+<script src="js/french-sentences.js"></script>
 <script src="js/french-reading.js"></script>
 <script src="js/app.js"></script>
 </body>
