@@ -1,10 +1,13 @@
 (()=>{
- const sentences=window.FrenchSentences;
- function mount(root){
+ function mount(root,profile){
+  const sentences=profile&&profile.level==='CP'?window.FrenchSentencesCP:window.FrenchSentences;
+  const level=profile&&profile.level||'CE1';
   let index=0,activeSpeech=null,celebrationTimer;
   let states=[];
   const $=id=>root.querySelector(`#${id}`);
   const audio=window.LernweltAudio;
+  $('reading-eyebrow').textContent=`Französisch · ${level}`;
+  $('reading-level').textContent=level;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
   function freshStates(){
@@ -239,6 +242,7 @@
  window.Lernwelt.register({
   id:'reading',navLabel:'Lesen',title:'Französisch lesen',
   description:'50 CE1-Sätze mit Verständnisfragen, Antwort-Audio und Erfolgsanimationen bearbeiten.',
-  icon:'📖',theme:'reading',templateId:'reading-template',mount
+  descriptionByLevel:{CP:'20 einfache Sätze mit Verständnisfragen, Antwort-Audio und Erfolgsanimationen.',CE1:'50 CE1-Sätze mit Verständnisfragen, Antwort-Audio und Erfolgsanimationen.'},
+  levels:['CP','CE1'],icon:'📖',theme:'reading',templateId:'reading-template',mount
  });
 })();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lernreise mit Rechenspiel und französischen Leseübungen auf CE1-Niveau.">
-<title>Lernreise · Rechnen und Französisch lesen</title>
+<meta name="description" content="Lernreise mit Rechenspiel und französischen Lernmodulen für CP und CE1.">
+<title>Lernreise · Lernmodule für CP und CE1</title>
 <meta name="theme-color" content="#276751">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,12 +20,16 @@
 <button class="logo" id="home-button" type="button" data-route="start" aria-label="Zur Startseite"><span aria-hidden="true">★</span> Lernreise</button>
 <div class="header-actions">
 <div class="tag">Lesen. Rechnen. Entdecken.</div>
+<button class="profile-button" id="profile-button" type="button" hidden>
+<img class="profile-avatar-small" id="profile-avatar" alt="">
+<span class="profile-label-small" id="profile-label"></span>
+</button>
 <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Ton ausschalten">♪ Ton an</button>
 </div>
 </header>
 <nav class="module-nav" id="module-nav" aria-label="Lernmodule"></nav>
 <main id="app"><noscript>Bitte aktiviere JavaScript, um die Lernmodule zu öffnen.</noscript></main>
-<footer><span>Für kleine Entdeckerinnen und Entdecker.</span><span>Rechnen · Französisch lesen · CE1</span></footer>
+<footer><span>Für kleine Entdeckerinnen und Entdecker.</span><span>Rechnen · Französisch · CP &amp; CE1</span></footer>
 <template id="math-template">
 <div class="math-layout">
 <section class="welcome arrive">
@@ -112,13 +116,13 @@
 <template id="reading-template">
 <div class="reading-layout">
 <section class="welcome reading-welcome arrive">
-<div class="eyebrow">Französisch · CE1</div>
+<div class="eyebrow" id="reading-eyebrow">Französisch · CE1</div>
 <h1 lang="fr">Lis et<br><span>découvre !</span></h1>
 <p class="intro">Lies oder höre kleine französische Sätze und beantworte danach die Verständnisfrage.</p>
 <div class="reading-mascot" aria-hidden="true">📖</div>
 </section>
 <section class="game reading-card arrive" aria-label="Französische Leseübungen" style="animation-delay:.1s">
-<div class="game-top"><span id="reading-count">Satz 1 von 50</span><span class="score" id="reading-score">✓ 0/50</span><span class="level">CE1</span></div>
+<div class="game-top"><span id="reading-count">Satz 1 von 50</span><span class="score" id="reading-score">✓ 0/50</span><span class="level" id="reading-level">CE1</span></div>
 <div class="progress" id="reading-progress" aria-label="Satz 1 von 50"></div>
 <div class="reading-emoji" id="reading-emoji" aria-hidden="true">🐱</div>
 <p class="task-label">Lies den französischen Satz</p>
@@ -200,16 +204,20 @@
 </div>
 </template>
 <script src="js/registry.js"></script>
+<script src="js/profiles.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/exercise-module.js"></script>
 <script src="js/math.js"></script>
 <script src="js/french-sentences.js"></script>
+<script src="js/french-sentences-cp.js"></script>
 <script src="js/french-reading.js"></script>
 <script src="js/phonics-content.js"></script>
+<script src="js/phonics-content-cp.js"></script>
 <script src="js/phonics.js"></script>
 <script src="js/grammar-content.js"></script>
 <script src="js/grammar.js"></script>
 <script src="js/numbers-content.js"></script>
+<script src="js/numbers-content-cp.js"></script>
 <script src="js/numbers.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/app.js"></script>

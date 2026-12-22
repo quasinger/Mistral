@@ -107,6 +107,20 @@ input::placeholder{color:#9daa9b}
 .module-card.numbers{background:#f3f8ff;box-shadow:7px 7px 0 #d5e3f2}
 .module-card.numbers .module-icon{background:#dcecff}
 .module-card.numbers .module-card-link{color:#356aa0}
+.profile-button{display:flex;align-items:center;gap:8px;border:2px solid #a7b8a5;background:#fff;color:var(--ink);padding:5px 12px;border-radius:18px;font-weight:900}
+.profile-avatar-small{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--yellow)}
+.profile-label-small{font-size:14px;white-space:nowrap}
+.profile-view{min-height:65vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.profile-hero{max-width:700px;margin:0 auto}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:760px;width:100%;margin:30px auto 0}
+.profile-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px;border:3px solid var(--ink);border-radius:30px;background:#fff;color:var(--ink);box-shadow:8px 8px 0 #e5d8ef;min-height:340px}
+.profile-card.ce1{box-shadow:8px 8px 0 #cde5df}
+.profile-card img{width:140px;height:140px;object-fit:contain;border-radius:50%;background:#fff4fb;border:4px solid #e7b7d4}
+.profile-card.ce1 img{background:#edf7ff;border-color:#9ed2c2}
+.profile-name{font:500 32px var(--font-display)}
+.profile-level{border-radius:20px;padding:6px 16px;background:var(--yellow);font-weight:900;font-size:20px}
+.profile-description{line-height:1.5;font-size:17px;flex:1}
+.profile-select{font-weight:900;color:var(--green);font-size:18px}
 .next-button{padding:12px 18px}
 footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-content:space-between;gap:15px;font-size:13px;color:#617567}
 .end{text-align:center;padding:20px 0}
@@ -153,6 +167,7 @@ footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-con
 @media(max-width:780px){header{padding:20px;flex-wrap:wrap}.header-actions{gap:8px;margin-left:auto}.sound{padding:8px 10px;font-size:12px}.tag{font-size:11px}.module-nav{padding:14px 20px 0}main{padding:30px 20px}.math-layout,.reading-layout,.exercise-layout{grid-template-columns:1fr;gap:25px}.welcome{text-align:center}h1{font-size:44px;margin:12px 0}.intro{max-width:none;font-size:16px;margin:12px auto}.landscape{display:none}.reading-mascot{font-size:70px;margin-top:12px}.game{max-width:530px;width:100%;margin:auto;padding:25px}.home-view{min-height:auto}.module-grid{grid-template-columns:1fr;margin-top:25px}.module-card{min-height:0}.eyebrow{font-size:11px}footer{padding:25px 20px;font-size:11px}.equation{font-size:54px}}
 @media(max-width:380px){.equation{font-size:44px}.check{padding:0 13px}.next-button{padding:12px 13px}.game{padding:22px 18px}.logo{font-size:22px}.tag{display:none}.reading-actions{flex-direction:column}.reading-actions button{width:100%}.answer-choice{grid-template-columns:1fr}.answer-listen{width:100%}.french-sentence{font-size:30px;min-height:140px}.module-nav{gap:7px}.nav-button{padding:8px 10px;font-size:12px}}
 @media(pointer:coarse),(max-width:780px){.numeric-keypad{display:grid}.keypad-hint{display:block}button{min-height:56px;font-size:17px}.nav-button,.sound,.skip,.read-button,.check,.restart,.answer-option,.answer-listen,.build-tile{padding:14px 18px;border-radius:16px}.module-card{min-height:280px;padding:30px}.module-card-title{font-size:34px}.module-card-description{font-size:17px}.answer-option{font-size:19px}.build-tile{font-size:28px;min-width:64px}input{min-height:64px;font-size:34px}}
-@media(max-width:600px){.module-grid{grid-template-columns:1fr}.module-nav{gap:8px}.nav-button{flex:1 1 30%;padding-left:10px;padding-right:10px}}
+@media(max-width:600px){.module-grid{grid-template-columns:1fr}.module-nav{gap:8px}.nav-button{flex:1 1 30%;padding-left:10px;padding-right:10px}.profile-grid{grid-template-columns:1fr;max-width:420px}.profile-card{min-height:0}.profile-card img{width:110px;height:110px}}
+@media(max-width:480px){.profile-label-small{display:none}}
 @media(max-width:480px){.answer-row{flex-direction:column}.answer-row .check{width:100%;min-height:56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

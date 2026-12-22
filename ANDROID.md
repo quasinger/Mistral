@@ -23,7 +23,8 @@ Die direkte Öffnung über `file://` ist auf Android je nach Browser und Dateima
 4. Das Chrome-Menü **⋮** öffnen.
 5. **„App installieren“** oder **„Zum Startbildschirm hinzufügen“** auswählen. Die Bezeichnung hängt von der Chrome-Version ab.
 6. Die Installation bestätigen und die App einmal über das neue Icon starten.
-7. Erst danach den Flugmodus aktivieren und die App erneut öffnen.
+7. **Kind 1 (CP, Prinzessin)** oder **Kind 2 (CE1, Fee)** auswählen. Die Auswahl wird lokal gespeichert; über die Avatar-Schaltfläche in der Kopfzeile kann später das andere Kind gewählt werden.
+8. Erst danach den Flugmodus aktivieren und die App erneut öffnen.
 
 Wenn kein Installationspunkt angezeigt wird, müssen HTTPS, Manifest, Icons, Service Worker und Chrome-Version geprüft werden. Ein bloßes Öffnen der HTML-Datei erzeugt nicht automatisch eine installierbare App.
 
@@ -46,21 +47,25 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 | Bereich | Durchzuführender Test | Erwartetes Ergebnis | Ergebnis |
 |---|---|---|---|
-| Startseite | App im Hoch- und Querformat öffnen | Alle fünf Modulkacheln sind sichtbar und gut antippbar | ☐ |
-| Navigation | Jedes Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen | ☐ |
+| Profilwahl | App im Hoch- und Querformat öffnen | Kind 1 mit Prinzessin/CP und Kind 2 mit Fee/CE1 sind groß und deutlich auswählbar | ☐ |
+| Profilwechsel | Über das Avatar-Symbol in der Kopfzeile das andere Kind wählen | Auswahl erscheint erneut; Avatar, Niveau und Modulangebot wechseln passend | ☐ |
+| Profil-Speicherung | App nach der Profilwahl vollständig schließen und neu öffnen | Das gewählte Profil wird lokal wiederverwendet | ☐ |
+| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt fünf Module; CP zeigt vier Module ohne Satzbau-Werkstatt | ☐ |
+| Navigation | Jedes für das gewählte Profil freigeschaltete Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen; CP kann Satzbau nicht direkt aufrufen | ☐ |
 | Touch-Bedienung | Alle wichtigen Schaltflächen mit dem Finger bedienen | Keine zu kleinen Ziele, keine Doppel-tap-Zooms | ☐ |
 | Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
 | Android-Tastatur | Das Antwortfeld auf dem Touch-Gerät antippen | Die Systemtastatur erscheint nicht; das App-Zahlenfeld bleibt voll bedienbar | ☐ |
 | Rechenzeit | Eine Aufgabe absichtlich ablaufen lassen | Traurige Animation und Ton erscheinen; danach folgt die nächste Aufgabe | ☐ |
 | Falsche Antwort | Im Rechenspiel eine falsche Zahl eingeben | Gelbe Hinweiskarte, Schütteln, Warning-Ton und optional Vibration sind deutlich wahrnehmbar; das falsche Ergebnis wird nach 0,9 Sekunden automatisch geleert | ☐ |
 | Neue Eingabe nach Fehler | Direkt nach einem Fehler eine neue Ziffer eingeben | Das automatische Leeren wird abgebrochen und die neue Eingabe bleibt erhalten | ☐ |
-| Lesen | Satz vorlesen, Antwort vorlesen und Verständnisfrage beantworten | Audio und Erfolgsanimation funktionieren | ☐ |
-| Laute & Silben | Hör-, Vergleichs-, Silben- und Wortbauaufgabe bearbeiten | Audio, Bausteine und Feedback funktionieren | ☐ |
-| Satzbau | Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft | ☐ |
-| Zahlen | Auswahl-, Größen- und Geometrieaufgaben beantworten | Aufgaben und Feedback funktionieren ohne obligatorisches Audio | ☐ |
+| Lesen | Im CP- und CE1-Profil Satz und Antwort vorlesen sowie eine Verständnisfrage beantworten | CP zeigt 20 Sätze, CE1 zeigt 50; Audio und Erfolgsanimation funktionieren | ☐ |
+| Laute & Silben | Im CP- und CE1-Profil Hör-, Silben- und Wortbauaufgaben bearbeiten | CP zeigt 16 ausgewählte Aufgaben, CE1 zeigt 30; Audio, Bausteine und Feedback funktionieren | ☐ |
+| Satzbau | Im CE1-Profil einen Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft; das Modul fehlt bei CP | ☐ |
+| Zahlen | Im CP- und CE1-Profil Auswahl-, Größen- und Geometrieaufgaben beantworten | CP zeigt 20 Aufgaben bis 100, CE1 zeigt 30 Aufgaben bis 1000; Feedback funktioniert ohne obligatorisches Audio | ☐ |
 | Ton-Schalter | Ton aus- und wieder einschalten | Toneffekte und Sprachausgabe reagieren korrekt | ☐ |
-| Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Startseite und alle lokalen Dateien laden ohne Netz | ☐ |
-| Offline-Module | Im Flugmodus jedes Modul öffnen | Keine fehlenden Skripte, Styles oder Grafiken | ☐ |
+| Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Profilwahl beziehungsweise gespeichertes Profil und alle lokalen Dateien laden ohne Netz | ☐ |
+| Offline-Profile | Im Flugmodus beide Profile nacheinander auswählen und wechseln | Prinzessin, Fee, CP-Inhalte und CE1-Inhalte laden ohne Netz | ☐ |
+| Offline-Module | Im Flugmodus jedes für das gewählte Profil freigeschaltete Modul öffnen | Keine fehlenden Skripte, Styles, Avatare oder Grafiken | ☐ |
 | Offline-Sprache | Französischen Satz und eine Antwort im Flugmodus anhören | Installierte französische Stimme funktioniert oder Hinweis erscheint | ☐ |
 | App-Darstellung | App über das Startbildschirm-Icon starten | Eigener Name, passendes Icon und Standalone-Darstellung | ☐ |
 
@@ -87,4 +92,4 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v5`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v6`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.

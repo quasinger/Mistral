@@ -1,4 +1,4 @@
-const CACHE='lernreise-v5';
+const CACHE='lernreise-v6';
 const ASSETS=[
  './',
  './index.html',
@@ -8,17 +8,23 @@ const ASSETS=[
  './icon-192.png',
  './icon-512.png',
  './icon-maskable-512.png',
+ './avatar-princess.svg',
+ './avatar-fairy.svg',
  './js/registry.js',
+ './js/profiles.js',
  './js/audio.js',
  './js/exercise-module.js',
  './js/math.js',
  './js/french-sentences.js',
+ './js/french-sentences-cp.js',
  './js/french-reading.js',
  './js/phonics-content.js',
+ './js/phonics-content-cp.js',
  './js/phonics.js',
  './js/grammar-content.js',
  './js/grammar.js',
  './js/numbers-content.js',
+ './js/numbers-content-cp.js',
  './js/numbers.js',
  './js/offline.js',
  './js/app.js'

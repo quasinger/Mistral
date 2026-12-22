@@ -1,6 +1,8 @@
 window.LernweltExercises=(()=>{
- function mount(config,root){
-  const items=config.items;
+ function mount(config,root,profile){
+  const profileLevel=profile&&profile.level;
+  const items=config.itemsForLevel?config.itemsForLevel(profileLevel):config.items;
+  const levelText=(value,byLevel)=>byLevel&&profileLevel&&byLevel[profileLevel]?byLevel[profileLevel]:value;
   const $=role=>root.querySelector(`[data-role="${role}"]`);
   const audio=window.LernweltAudio;
   const join=config.join||'';
@@ -203,11 +205,11 @@ window.LernweltExercises=(()=>{
   $('prev').addEventListener('click',()=>{if(index>0){index--;render();}});
   $('next').addEventListener('click',()=>{if(index<items.length-1){index++;render();}});
   $('restart').addEventListener('click',()=>{states=freshStates();index=0;render();});
-  $('eyebrow').textContent=config.eyebrow;
-  $('title').textContent=config.title;
-  $('intro').textContent=config.intro;
+  $('eyebrow').textContent=levelText(config.eyebrow,config.eyebrowByLevel);
+  $('title').textContent=levelText(config.title,config.titleByLevel);
+  $('intro').textContent=levelText(config.intro,config.introByLevel);
   $('mascot').textContent=config.mascot;
-  $('level').textContent=config.level;
+  $('level').textContent=levelText(config.level,config.levelByLevel);
   $('completion-title').textContent=config.completionTitle||'Alle Aufgaben geschafft! 🎉';
   $('restart').textContent=config.restartLabel||'Noch einmal üben';
   states=freshStates();
@@ -221,7 +223,9 @@ window.LernweltExercises=(()=>{
   window.Lernwelt.register({
    id:config.id,navLabel:config.navLabel,title:config.title,description:config.description,
    icon:config.icon,theme:config.theme,templateId:config.templateId||'exercise-template',
-   mount:root=>mount(config,root)
+   levels:config.levels||['CP','CE1'],titleByLevel:config.titleByLevel,descriptionByLevel:config.descriptionByLevel,
+   navLabelByLevel:config.navLabelByLevel,
+   mount:(root,profile)=>mount(config,root,profile)
   });
  }
  return{register};

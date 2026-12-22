@@ -1,7 +1,7 @@
 (()=>{
  window.LernweltExercises.register({
   id:'grammar',navLabel:'Satzbau',title:'Satzbau-Werkstatt',
-  description:'24 Aufgaben zu Wortstellung, Verbformen und Grammatik im Französischen.',
+  description:'24 Aufgaben zu Wortstellung, Verbformen und Grammatik im Französischen.',levels:['CE1'],
   icon:'🧩',theme:'grammar',level:'CE1 · Grammatik',eyebrow:'Französisch · Satzbau & Grammatik',
   intro:'Setze Wörter zusammen und wähle passende Verb- und Grammatikformen.',
   mascot:'🧩',items:window.GrammarExercises,language:'fr',join:' ',countNoun:'Übung',

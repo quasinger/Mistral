@@ -1,17 +1,25 @@
 # Lernreise
 
-Eine kleine Lernanwendung mit modularer Startseite. Sie benötigt keinen Build-Schritt und keinen Server.
+Eine kleine Lernanwendung mit modularer Startseite für CP und CE1. Sie benötigt keinen Build-Schritt und keinen Server.
 
 ## Lokal öffnen
 
 1. Den gesamten Projektordner herunterladen.
 2. `index.html` in einem aktuellen Browser öffnen.
+3. Vor dem ersten Lernen **Kind 1 (CP)** mit dem Prinzessin-Avatar oder **Kind 2 (CE1)** mit dem Fee-Avatar auswählen.
 
-Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css` und die Skripte aus `js/` nach.
+Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css`, lokale Avatare und die Skripte aus `js/` nach.
+
+## Kinderprofile
+
+- **Kind 1 · CP · Prinzessin:** Rechnen, 20 einfache Lesesätze, 16 Phonikaufgaben und 20 Zahlenaufgaben bis 100. Die CE1-Satzbau-Werkstatt ist ausgeblendet und nicht direkt aufrufbar.
+- **Kind 2 · CE1 · Fee:** Alle fünf Module, darunter 50 Lesesätze, 30 Phonikaufgaben, 24 Satzbauaufgaben und 30 Zahlenaufgaben bis 1000.
+- Die Auswahl wird lokal im Browser unter `lernreise.profile.v1` gespeichert. Beim nächsten Start wird das gespeicherte Profil direkt verwendet.
+- Über die Avatar-Schaltfläche in der Kopfzeile kann jederzeit das Kind gewechselt werden. Es gibt keine Konten und keine Übertragung der Profilauswahl an einen Server.
 
 ## Tablet und Offline
 
-- Für die direkte Offline-Nutzung den **gesamten Projektordner** auf das Tablet übertragen und `index.html` im Browser öffnen. Schriften, Skripte, Styles und Grafiken werden ausschließlich lokal geladen; eine Internetverbindung ist nicht erforderlich.
+- Für die direkte Offline-Nutzung den **gesamten Projektordner** auf das Tablet übertragen und `index.html` im Browser öffnen. Schriften, Skripte, Styles, Avatare und Grafiken werden ausschließlich lokal geladen; eine Internetverbindung ist nicht erforderlich.
 - Auf Touch-Geräten und kleinen Bildschirmen erscheint im Rechenspiel ein großes Zahlenfeld mit Ziffern, Löschen, Rücksetzen und Prüfen. Auf Touch-Geräten wird die systemeigene Tastatur durch `readonly` und `inputmode="none"` unterdrückt; die Eingabe erfolgt über das App-Zahlenfeld. Auf Desktop-Geräten mit feinem Zeiger bleibt das Textfeld normal editierbar. Alle anderen Module werden überwiegend über große Schaltflächen bedient.
 - Für eine installierbare Offline-App kann der Ordner über **HTTPS oder localhost** bereitgestellt werden. Nach dem ersten Laden speichert der Service Worker alle Dateien im Cache. Danach kann die App über „Zum Startbildschirm hinzufügen“ auch ohne Netz gestartet werden. Bei direkter Öffnung über `file://` ist kein Service Worker nötig.
 - Für das Offline-Vorlesen muss eine französische Stimme bereits auf dem Tablet installiert sein. Nicht jeder Browser stellt Offline-Stimmen bereit.
@@ -20,11 +28,11 @@ Für Android sind PNG- und Maskable-Icons sowie eine eigene Installations- und T
 
 ## Vorhandene Module
 
-- **Rechenreise:** Plus und Minus mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten. Falsche Antworten werden durch eine große gelbe Hinweiskarte, eine kurze Schüttelanimation, einen leisen Warning-Ton und optional eine kurze Vibration auf unterstützten Android-Geräten hervorgehoben. Das falsche Ergebnis wird nach 0,9 Sekunden automatisch geleert; eine neue Eingabe bricht diesen Timer ab.
-- **Französisch lesen:** 50 kurze Sätze auf CE1-Niveau mit deutscher Übersetzung, Vorlesen über die französische Browser-Stimme und Verständnisfragen mit erklärendem Feedback. Auch jede Antwort kann einzeln vorgelesen werden. Richtige Antworten lösen eine Erfolgsanimation mit Melodie aus. Die Abschlussauswertung zählt gelöste Fragen und richtige Erstversuche.
-- **Laute & Silben:** 30 Hör-, Vergleichs-, Silben- und Wortbauaufgaben zu französischen Lauten mit Audio, erklärendem Feedback und Erstversuch-Auswertung.
-- **Satzbau-Werkstatt:** 24 Aufgaben zu französischer Wortstellung, Präsensformen, Einzahl und Mehrzahl, Artikeln, Adjektiven und Wortarten.
-- **Zahlen bis 1000:** 30 Aufgaben zu Zahlenraum, Addieren und Subtrahieren, Mal und Geteilt, Längen, Gewicht, Zeit, Geld und Geometrie.
+- **Rechenreise:** Plus und Minus bis 100 mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten. Falsche Antworten werden durch eine große gelbe Hinweiskarte, eine kurze Schüttelanimation, einen leisen Warning-Ton und optional eine kurze Vibration auf unterstützten Android-Geräten hervorgehoben. Das falsche Ergebnis wird nach 0,9 Sekunden automatisch geleert; eine neue Eingabe bricht diesen Timer ab.
+- **Französisch lesen:** 20 kurze Sätze auf CP-Niveau oder 50 Sätze auf CE1-Niveau mit deutscher Übersetzung, Vorlesen über die französische Browser-Stimme und Verständnisfragen mit erklärendem Feedback. Auch jede Antwort kann einzeln vorgelesen werden. Richtige Antworten lösen eine Erfolgsanimation mit Melodie aus. Die Abschlussauswertung zählt gelöste Fragen und richtige Erstversuche.
+- **Laute & Silben:** 16 ausgewählte Aufgaben auf CP-Niveau oder 30 Aufgaben auf CE1-Niveau zu französischen Lauten mit Audio, erklärendem Feedback und Erstversuch-Auswertung.
+- **Satzbau-Werkstatt:** 24 Aufgaben auf CE1-Niveau zu französischer Wortstellung, Präsensformen, Einzahl und Mehrzahl, Artikeln, Adjektiven und Wortarten. Das Modul ist nur im CE1-Profil verfügbar.
+- **Zahlen:** 20 Aufgaben bis 100 auf CP-Niveau oder 30 Aufgaben bis 1000 auf CE1-Niveau zu Zahlenraum, Rechnen, Größen, Geld und Geometrie.
 
 Die Sprachwiedergabe verwendet `SpeechSynthesis` mit `fr-FR`. Ob eine französische Stimme verfügbar ist, hängt vom Browser und vom Betriebssystem ab.
 
@@ -32,9 +40,10 @@ Die Sprachwiedergabe verwendet `SpeechSynthesis` mit `fr-FR`. Ob eine französis
 
 1. In `index.html` ein `<template>` mit einer eindeutigen ID und den Elementen des Moduls anlegen.
 2. Eine neue JavaScript-Datei unter `js/` erstellen und das Modul über `window.Lernwelt.register(...)` registrieren.
-3. Dabei `id`, `navLabel`, `title`, `description`, `icon`, `theme`, `templateId` und `mount` angeben.
-4. Die neue Skriptdatei in `index.html` **vor** `js/app.js` einbinden.
+3. Dabei `id`, `navLabel`, `title`, `description`, `icon`, `theme`, `templateId` und `mount` angeben. Mit `levels: ['CP', 'CE1']` oder `levels: ['CE1']` wird die Verfügbarkeit pro Profil gesteuert; ohne `levels` ist das Modul für beide Profile verfügbar.
+4. Für unterschiedliche Texte können `titleByLevel`, `descriptionByLevel` und `navLabelByLevel` mit den Schlüsseln `CP` und `CE1` ergänzt werden.
+5. Die neue Skriptdatei in `index.html` **vor** `js/app.js` einbinden und in `sw.js` aufnehmen. Bei Änderungen an bereits offline verfügbaren Dateien den Cache-Namen erhöhen.
 
-`mount(root)` erhält den eingeblendeten Modulbereich. Optional kann es eine Cleanup-Funktion zurückgeben. Diese wird beim Modulwechsel aufgerufen, um Timer, Ereignisse oder Sprachausgabe zu beenden. Startseiten-Kachel und Navigationspunkt werden automatisch aus der Registrierung erzeugt.
+`mount(root, profile)` erhält den eingeblendeten Modulbereich und das gewählte Profil. Optional kann es eine Cleanup-Funktion zurückgeben. Diese wird beim Modulwechsel oder Profilwechsel aufgerufen, um Timer, Ereignisse oder Sprachausgabe zu beenden. Startseiten-Kachel und Navigationspunkt werden automatisch aus der Registrierung erzeugt; nicht freigeschaltete Module werden ausgeblendet und nicht geroutet.
 
-Für standardisierte Auswahl- und Bausteinaufgaben steht `window.LernweltExercises.register(config)` bereit. Die Konfiguration enthält die Metadaten und ein `items`-Array. Auswahlaufgaben verwenden `type: 'choice'`, `options` und `correct`; Bauaufgaben verwenden `type: 'build'`, `parts` und `answer`. Beide Typen nutzen das vorhandene `exercise-template` und erhalten automatisch Fortschritt, Feedback, Audio-Steuerung, Erfolgsmeldung, Abschlussauswertung und Cleanup. Mit `join` wird festgelegt, wie Bausteine beim Prüfen verbunden werden, mit `audio: false` lässt sich die Sprachausgabe deaktivieren.
+Für standardisierte Auswahl- und Bausteinaufgaben steht `window.LernweltExercises.register(config)` bereit. Die Konfiguration enthält die Metadaten und ein `items`-Array. Auswahlaufgaben verwenden `type: 'choice'`, `options` und `correct`; Bauaufgaben verwenden `type: 'build'`, `parts` und `answer`. Beide Typen nutzen das vorhandene `exercise-template` und erhalten automatisch Fortschritt, Feedback, Audio-Steuerung, Erfolgsmeldung, Abschlussauswertung und Cleanup. Mit `join` wird festgelegt, wie Bausteine beim Prüfen verbunden werden, mit `audio: false` lässt sich die Sprachausgabe deaktivieren. `itemsForLevel(level)` sowie `titleByLevel`, `descriptionByLevel`, `levelByLevel`, `eyebrowByLevel` und `introByLevel` ermöglichen unterschiedliche Aufgaben und Texte für CP und CE1.
