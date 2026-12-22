@@ -14,7 +14,7 @@
    CE1:'Wähle eine Kategorie und löse 20 Aufgaben. Zu jeder Aufgabe gibt es große Antwortschaltflächen und einen hilfreichen Tipp.'
   },
   mascot:'🧠',categoriesForLevel:level=>level==='CP'?window.LogicCategoriesCP:window.LogicCategories,
-  language:'de',audio:false,countNoun:'Aufgabe',
+  language:'de',audio:false,feedbackAudio:true,feedbackLanguage:'de-DE',feedbackRate:.9,countNoun:'Aufgabe',
   defaultFeedback:'Wähle die Antwort, die logisch am besten passt.',successText:'★ Logisch gelöst!',successDuration:700,
   completionTitle:'Kategorie geschafft! 🎉',restartLabel:'Kategorie noch einmal üben'
  });

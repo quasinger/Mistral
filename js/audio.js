@@ -90,21 +90,27 @@ window.LernweltAudio=(()=>{
  function cancelSpeech(){
   if(speechSupported)window.speechSynthesis.cancel();
  }
- function getFrenchVoice(){
+ function getVoice(language){
   if(!speechSupported)return null;
+  const lang=language.toLowerCase(),shortLang=lang.split('-')[0];
   const voices=window.speechSynthesis.getVoices();
-  return voices.find(voice=>voice.lang.toLowerCase()==='fr-fr')||voices.find(voice=>voice.lang.toLowerCase().startsWith('fr'))||null;
+  return voices.find(voice=>voice.lang.toLowerCase()===lang)||voices.find(voice=>voice.lang.toLowerCase().startsWith(shortLang))||null;
  }
+ function getFrenchVoice(){return getVoice('fr-FR');}
  function hasFrenchVoice(){
   return Boolean(getFrenchVoice());
+ }
+ function hasGermanVoice(){
+  return Boolean(getVoice('de-DE'));
  }
  function speak(text,options={}){
   if(!enabled||!speechSupported)return false;
   try{
    cancelSpeech();
    const utterance=new window.SpeechSynthesisUtterance(text);
-   const voice=getFrenchVoice();
-   utterance.lang='fr-FR';
+   const language=options.lang||'fr-FR';
+   const voice=getVoice(language);
+   utterance.lang=language;
    utterance.rate=options.rate||.85;
    utterance.pitch=1;
    if(voice)utterance.voice=voice;
@@ -122,6 +128,6 @@ window.LernweltAudio=(()=>{
  document.addEventListener('keydown',unlock,{once:true});
  return{
   toggle,setEnabled,onChange,playSuccess,playTimeout,playWrong,playPreview,speak,cancelSpeech,
-  hasFrenchVoice,isEnabled:()=>enabled,speechSupported
+  hasFrenchVoice,hasGermanVoice,isEnabled:()=>enabled,speechSupported
  };
 })();

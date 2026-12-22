@@ -16,7 +16,7 @@ window.LernweltExercises=(()=>{
   const audio=window.LernweltAudio;
   const join=config.join||'';
   const language=config.language||'fr';
-  let index=0,states=[],activeSpeech=false,successTimer,renderVersion=0;
+  let index=0,states=[],activeSpeech=false,successTimer,feedbackSpeechTimer,renderVersion=0;
   function freshStates(){
    return items.map(()=>({solved:false,firstTry:false,attempts:0,wrong:new Set(),selected:[],answersVisible:false}));
   }
@@ -36,7 +36,7 @@ window.LernweltExercises=(()=>{
   function updateAudioState(enabled){
    const item=currentItem();
    if(!item){$('audio').hidden=true;$('audio-status').hidden=true;return;}
-   if(!enabled){audio.cancelSpeech();activeSpeech=false;}
+   if(!enabled){clearTimeout(feedbackSpeechTimer);audio.cancelSpeech();activeSpeech=false;}
    updateSpeechButton();
    $('audio-status').hidden=!item.audioText||config.audio===false;
    if(!item.audioText||config.audio===false)return;
@@ -178,7 +178,7 @@ window.LernweltExercises=(()=>{
    render();
   }
   function render(){
-   renderVersion++;clearTimeout(successTimer);
+   renderVersion++;clearTimeout(successTimer);clearTimeout(feedbackSpeechTimer);
    audio.cancelSpeech();activeSpeech=false;
    $('success').hidden=true;
    if(categories&&!activeCategory){renderCategories();return;}
@@ -210,11 +210,31 @@ window.LernweltExercises=(()=>{
    clearTimeout(successTimer);
    successTimer=setTimeout(()=>{$('success').hidden=true;},config.successDuration||700);
   }
+  function feedbackAudioError(version){
+   if(version!==renderVersion)return;
+   $('audio-status').hidden=false;
+   $('audio-status').textContent='Das Vorlesen hat nicht funktioniert. Du kannst die Erklärung auch lesen.';
+   $('audio-status').className='feedback error';
+  }
+  function scheduleFeedbackSpeech(){
+   if(!config.feedbackAudio)return;
+   const item=currentItem(),version=renderVersion;
+   clearTimeout(feedbackSpeechTimer);
+   feedbackSpeechTimer=setTimeout(()=>{
+    if(version!==renderVersion||!audio.isEnabled())return;
+    const started=audio.speak(`Richtig! ${item.explanation}`,{
+     lang:config.feedbackLanguage||'de-DE',
+     rate:config.feedbackRate||.9,
+     onError:()=>feedbackAudioError(version)
+    });
+    if(!started)feedbackAudioError(version);
+   },config.successDuration||700);
+  }
   function solve(){
    const state=currentState();
    if(state.solved)return;
    state.solved=true;state.firstTry=state.attempts===0;
-   render();showSuccess();
+   render();showSuccess();scheduleFeedbackSpeech();
   }
   function answerChoice(option){
    const item=currentItem(),state=currentState();
@@ -291,7 +311,7 @@ window.LernweltExercises=(()=>{
   const unsubscribe=audio.onChange(updateAudioState);
   render();
   return()=>{
-   renderVersion++;clearTimeout(successTimer);unsubscribe();audio.cancelSpeech();
+   renderVersion++;clearTimeout(successTimer);clearTimeout(feedbackSpeechTimer);unsubscribe();audio.cancelSpeech();
   };
  }
  function register(config){

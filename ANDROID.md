@@ -11,6 +11,7 @@ Für die App-Installation sind jetzt PNG-Icons in **192 × 192** und **512 × 51
 - Aktuelles Android mit aktueller Chrome-Version
 - Bereitstellung des **vollständigen Projektordners über HTTPS**
 - Für französisches Offline-Vorlesen: installierte französische Sprachdaten in Android
+- Für deutsche Logik-Erklärungen: installierte deutsche Sprachdaten in Android
 - Kein Build-Schritt und keine externen Laufzeitabhängigkeiten
 
 Die direkte Öffnung über `file://` ist auf Android je nach Browser und Dateimanager eingeschränkt und daher nicht der empfohlene Installationsweg.
@@ -28,16 +29,16 @@ Die direkte Öffnung über `file://` ist auf Android je nach Browser und Dateima
 
 Wenn kein Installationspunkt angezeigt wird, müssen HTTPS, Manifest, Icons, Service Worker und Chrome-Version geprüft werden. Ein bloßes Öffnen der HTML-Datei erzeugt nicht automatisch eine installierbare App.
 
-## Französische Offline-Sprachdaten
+## Offline-Sprachdaten
 
-Damit Sätze und Antworten ohne Internet vorgelesen werden können, muss Android eine französische Stimme bereitstellen. Typischer Weg:
+Für das französische Vorlesen benötigt Android eine französische Stimme, für die deutschen Logik-Erklärungen eine deutsche Stimme. Typischer Weg:
 
 1. Während einer Internetverbindung **Einstellungen → Sprachen & Eingabe → Text-zu-Sprache** öffnen.
 2. Die verwendete Text-to-Speech-Engine auswählen, häufig **Google Text-to-speech**.
-3. **Sprachdaten installieren** öffnen und **Französisch** herunterladen.
-4. In Chrome eine französische Ausgabe testen.
+3. **Sprachdaten installieren** öffnen und **Französisch** sowie **Deutsch** herunterladen.
+4. In Chrome eine französische und eine deutsche Ausgabe testen.
 
-Menüname und verfügbare Stimmen unterscheiden sich je nach Android-Version und Gerätehersteller. Wenn keine französische Stimme verfügbar ist, zeigt die Lernreise einen Hinweis an; die übrigen Funktionen bleiben nutzbar.
+Menüname und verfügbare Stimmen unterscheiden sich je nach Android-Version und Gerätehersteller. Wenn eine Stimme fehlt oder das Vorlesen nicht funktioniert, zeigt die Lernreise einen Hinweis an. Die geschriebenen Aufgaben und Erklärungen bleiben lesbar.
 
 ## Verhalten des Zahlenfelds
 
@@ -62,12 +63,13 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Laute & Silben | Im CP- und CE1-Profil Hör-, Silben- und Wortbauaufgaben bearbeiten | CP zeigt 16 ausgewählte Aufgaben, CE1 zeigt 30; Audio, Bausteine und Feedback funktionieren | ☐ |
 | Satzbau | Im CE1-Profil einen Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft; das Modul fehlt bei CP | ☐ |
 | Zahlen | Im CP- und CE1-Profil Auswahl-, Größen- und Geometrieaufgaben beantworten | CP zeigt 20 Aufgaben bis 100, CE1 zeigt 30 Aufgaben bis 1000; Feedback funktioniert ohne obligatorisches Audio | ☐ |
-| Logik-Spiele & Logik-Detektive | In beiden Profilen alle fünf Kategorien öffnen, Antworten auswählen und zwischen Kategorien wechseln | CP zeigt je 10 besonders leichte Aufgaben (50 gesamt), CE1 je 20 (100 gesamt); Antwortschaltflächen, Merkschritt, Tipps und Kategorie-Fortschritt funktionieren | ☐ |
+| Logik-Spiele & Logik-Detektive | In beiden Profilen alle fünf Kategorien öffnen, Antworten auswählen und zwischen Kategorien wechseln | CP zeigt je 10 besonders leichte Aufgaben (50 gesamt), CE1 je 20 (100 gesamt); Antwortschaltflächen, Merkschritt und Kategorie-Fortschritt funktionieren; nach richtiger Auswahl wird die Erklärung auf Deutsch vorgelesen | ☐ |
 | Ton-Schalter | Ton aus- und wieder einschalten | Toneffekte und Sprachausgabe reagieren korrekt | ☐ |
 | Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Profilwahl beziehungsweise gespeichertes Profil und alle lokalen Dateien laden ohne Netz | ☐ |
 | Offline-Profile | Im Flugmodus beide Profile nacheinander auswählen und wechseln | Prinzessin, Fee, CP-Inhalte und CE1-Inhalte laden ohne Netz | ☐ |
 | Offline-Module | Im Flugmodus jedes für das gewählte Profil freigeschaltete Modul öffnen | Keine fehlenden Skripte, Styles, Avatare oder Grafiken | ☐ |
 | Offline-Sprache | Französischen Satz und eine Antwort im Flugmodus anhören | Installierte französische Stimme funktioniert oder Hinweis erscheint | ☐ |
+| Offline-Erklärungen | Im Flugmodus eine Logikaufgabe richtig lösen | Die deutsche Erklärung wird mit installierter deutscher Stimme vorgelesen oder ein Hinweis erscheint; der Text bleibt lesbar | ☐ |
 | App-Darstellung | App über das Startbildschirm-Icon starten | Eigener Name, passendes Icon und Standalone-Darstellung | ☐ |
 
 ## Testprotokoll
@@ -83,6 +85,7 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Installation erfolgreich | ☐ Ja ☐ Nein |
 | Offline-Start erfolgreich | ☐ Ja ☐ Nein |
 | Französische Offline-Stimme | ☐ Ja ☐ Nein ☐ Nicht verfügbar |
+| Deutsche Offline-Stimme | ☐ Ja ☐ Nein ☐ Nicht verfügbar |
 | Gesamtergebnis | ☐ Bestanden ☐ Mit Einschränkungen ☐ Nicht bestanden |
 
 **Festgestellte Probleme und Schritte zur Reproduktion:**
@@ -93,4 +96,4 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v8`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v9`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
