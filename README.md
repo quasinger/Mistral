@@ -15,6 +15,7 @@ Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css` u
 - **Französisch lesen:** 50 kurze Sätze auf CE1-Niveau mit deutscher Übersetzung, Vorlesen über die französische Browser-Stimme und Verständnisfragen mit erklärendem Feedback. Auch jede Antwort kann einzeln vorgelesen werden. Richtige Antworten lösen eine Erfolgsanimation mit Melodie aus. Die Abschlussauswertung zählt gelöste Fragen und richtige Erstversuche.
 - **Laute & Silben:** 30 Hör-, Vergleichs-, Silben- und Wortbauaufgaben zu französischen Lauten mit Audio, erklärendem Feedback und Erstversuch-Auswertung.
 - **Satzbau-Werkstatt:** 24 Aufgaben zu französischer Wortstellung, Präsensformen, Einzahl und Mehrzahl, Artikeln, Adjektiven und Wortarten.
+- **Zahlen bis 1000:** 30 Aufgaben zu Zahlenraum, Addieren und Subtrahieren, Mal und Geteilt, Längen, Gewicht, Zeit, Geld und Geometrie.
 
 Die Sprachwiedergabe verwendet `SpeechSynthesis` mit `fr-FR`. Ob eine französische Stimme verfügbar ist, hängt vom Browser und vom Betriebssystem ab.
 
@@ -26,3 +27,5 @@ Die Sprachwiedergabe verwendet `SpeechSynthesis` mit `fr-FR`. Ob eine französis
 4. Die neue Skriptdatei in `index.html` **vor** `js/app.js` einbinden.
 
 `mount(root)` erhält den eingeblendeten Modulbereich. Optional kann es eine Cleanup-Funktion zurückgeben. Diese wird beim Modulwechsel aufgerufen, um Timer, Ereignisse oder Sprachausgabe zu beenden. Startseiten-Kachel und Navigationspunkt werden automatisch aus der Registrierung erzeugt.
+
+Für standardisierte Auswahl- und Bausteinaufgaben steht `window.LernweltExercises.register(config)` bereit. Die Konfiguration enthält die Metadaten und ein `items`-Array. Auswahlaufgaben verwenden `type: 'choice'`, `options` und `correct`; Bauaufgaben verwenden `type: 'build'`, `parts` und `answer`. Beide Typen nutzen das vorhandene `exercise-template` und erhalten automatisch Fortschritt, Feedback, Audio-Steuerung, Erfolgsmeldung, Abschlussauswertung und Cleanup. Mit `join` wird festgelegt, wie Bausteine beim Prüfen verbunden werden, mit `audio: false` lässt sich die Sprachausgabe deaktivieren.

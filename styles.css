@@ -103,6 +103,9 @@ input::placeholder{color:#9daa9b}
 .module-card.grammar{background:#fff9f0;box-shadow:7px 7px 0 #efdfca}
 .module-card.grammar .module-icon{background:#ffe8c7}
 .module-card.grammar .module-card-link{color:#9a5b18}
+.module-card.numbers{background:#f3f8ff;box-shadow:7px 7px 0 #d5e3f2}
+.module-card.numbers .module-icon{background:#dcecff}
+.module-card.numbers .module-card-link{color:#356aa0}
 .next-button{padding:12px 18px}
 footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-content:space-between;gap:15px;font-size:13px;color:#617567}
 .end{text-align:center;padding:20px 0}
