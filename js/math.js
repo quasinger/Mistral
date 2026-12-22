@@ -2,7 +2,7 @@
  function mount(root){
   const total=10,taskSeconds=30;
   let tasks=[],index=0,stars=0,skips=0,timeouts=0,timeLeft=taskSeconds,deadline=0,countdownTimer,timeoutTimer;
-  let celebrating=false,transitioning=false,celebrationTimer;
+  let celebrating=false,transitioning=false,celebrationTimer,wrongAnswerTimer;
   const $=id=>root.querySelector(`#${id}`);
   const audio=window.LernweltAudio;
   const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
@@ -32,6 +32,20 @@
   }
   function clearWrongHighlight(){
    $('answer').className='';
+  }
+  function cancelWrongClear(){
+   clearTimeout(wrongAnswerTimer);
+  }
+  function handleNewInput(){
+   cancelWrongClear();clearWrongHighlight();
+  }
+  function scheduleWrongClear(value){
+   cancelWrongClear();
+   wrongAnswerTimer=setTimeout(()=>{
+    if(!celebrating&&!transitioning&&index<total&&$('answer').value===value){
+     $('answer').value='';clearWrongHighlight();
+    }
+   },900);
   }
   function highlightWrongAnswer(){
    const input=$('answer');
@@ -73,7 +87,7 @@
    },250);
   }
   function render(){
-   stopCountdown();
+   cancelWrongClear();stopCountdown();
    updateScore();
    $('progress').replaceChildren(...Array.from({length:total},(_,i)=>{
     const el=document.createElement('span');if(i<index)el.className='done';return el;
@@ -123,7 +137,7 @@
   }
   function handleTimeout(){
    if(celebrating||transitioning||index>=total)return;
-   stopCountdown();timeLeft=0;updateCountdown();
+   cancelWrongClear();stopCountdown();timeLeft=0;updateCountdown();
    timeouts++;transitioning=true;setControls();
    $('timeout-overlay').hidden=false;
    feedback('Zeit um! Gleich kommt die nächste Aufgabe.','error');audio.playTimeout();
@@ -137,14 +151,14 @@
   root.querySelectorAll('[data-digit]').forEach(button=>button.addEventListener('click',()=>{
    if(celebrating||transitioning||index>=total)return;
    if(Date.now()>=deadline){handleTimeout();return;}
-   clearWrongHighlight();
+   handleNewInput();
    const value=($('answer').value+button.dataset.digit).replace(/^0+(?=\d)/,'');
    if(value.length<=3)$('answer').value=value;
   }));
   root.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
    if(celebrating||transitioning||index>=total)return;
    if(Date.now()>=deadline){handleTimeout();return;}
-   clearWrongHighlight();
+   handleNewInput();
    const action=button.dataset.action;
    if(action==='clear')$('answer').value='';
    if(action==='backspace')$('answer').value=$('answer').value.slice(0,-1);
@@ -153,7 +167,7 @@
     else $('form').dispatchEvent(new Event('submit',{cancelable:true}));
    }
   }));
-  $('answer').addEventListener('input',clearWrongHighlight);
+  $('answer').addEventListener('input',handleNewInput);
   $('answer').addEventListener('animationend',clearWrongHighlight);
   $('form').addEventListener('submit',event=>{
    event.preventDefault();
@@ -166,8 +180,9 @@
    if(Number(value)===tasks[index].result){
     celebrateCorrectAnswer();
    }else{
+    const wrongValue=$('answer').value;
     feedback('Noch nicht ganz! Schau genau hin und versuch es noch einmal.','wrong');
-    highlightWrongAnswer();audio.playWrong();
+    highlightWrongAnswer();audio.playWrong();scheduleWrongClear(wrongValue);
     $('answer').focus();$('answer').select();
    }
   });
@@ -178,7 +193,7 @@
    if(index<total){feedback('Weiter geht’s mit einer neuen Aufgabe.');$('answer').focus();}
   });
   function start(){
-   clearTimeout(celebrationTimer);clearTimeout(timeoutTimer);stopCountdown();
+   clearTimeout(celebrationTimer);clearTimeout(timeoutTimer);cancelWrongClear();stopCountdown();
    celebrating=false;transitioning=false;
    $('celebration').hidden=true;$('confetti').replaceChildren();$('timeout-overlay').hidden=true;
    tasks=createTasks();index=0;stars=0;skips=0;timeouts=0;
@@ -188,7 +203,7 @@
   $('restart').addEventListener('click',()=>{start();$('answer').focus();});
   start();
   return()=>{
-   clearTimeout(celebrationTimer);clearTimeout(timeoutTimer);stopCountdown();
+   clearTimeout(celebrationTimer);clearTimeout(timeoutTimer);cancelWrongClear();stopCountdown();
   };
  }
  window.Lernwelt.register({

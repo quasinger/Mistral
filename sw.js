@@ -1,4 +1,4 @@
-const CACHE='lernreise-v4';
+const CACHE='lernreise-v5';
 const ASSETS=[
  './',
  './index.html',

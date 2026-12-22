@@ -20,7 +20,7 @@ Für Android sind PNG- und Maskable-Icons sowie eine eigene Installations- und T
 
 ## Vorhandene Module
 
-- **Rechenreise:** Plus und Minus mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten. Falsche Antworten werden durch eine große gelbe Hinweiskarte, eine kurze Schüttelanimation, einen leisen Warning-Ton und optional eine kurze Vibration auf unterstützten Android-Geräten hervorgehoben.
+- **Rechenreise:** Plus und Minus mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten. Falsche Antworten werden durch eine große gelbe Hinweiskarte, eine kurze Schüttelanimation, einen leisen Warning-Ton und optional eine kurze Vibration auf unterstützten Android-Geräten hervorgehoben. Das falsche Ergebnis wird nach 0,9 Sekunden automatisch geleert; eine neue Eingabe bricht diesen Timer ab.
 - **Französisch lesen:** 50 kurze Sätze auf CE1-Niveau mit deutscher Übersetzung, Vorlesen über die französische Browser-Stimme und Verständnisfragen mit erklärendem Feedback. Auch jede Antwort kann einzeln vorgelesen werden. Richtige Antworten lösen eine Erfolgsanimation mit Melodie aus. Die Abschlussauswertung zählt gelöste Fragen und richtige Erstversuche.
 - **Laute & Silben:** 30 Hör-, Vergleichs-, Silben- und Wortbauaufgaben zu französischen Lauten mit Audio, erklärendem Feedback und Erstversuch-Auswertung.
 - **Satzbau-Werkstatt:** 24 Aufgaben zu französischer Wortstellung, Präsensformen, Einzahl und Mehrzahl, Artikeln, Adjektiven und Wortarten.
