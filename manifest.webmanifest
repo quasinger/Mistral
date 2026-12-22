@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Lernreise – Lernen für Kinder",
+  "short_name": "Lernreise",
+  "description": "Rechnen und Französisch lernen mit kindgerechten Modulen für CE1.",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffbed",
+  "theme_color": "#276751",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

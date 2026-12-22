@@ -7,6 +7,7 @@
   const audio=window.LernweltAudio;
   const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const keypadButtons=root.querySelectorAll('[data-digit], [data-action]');
   function createTasks(){
    const seen=new Set(),list=[];
    while(list.length<total){
@@ -26,10 +27,11 @@
    $('score').textContent=`★ ${stars} ${stars===1?'Stern':'Sterne'}`;
   }
   function setControls(){
-   const locked=celebrating||transitioning;
+   const locked=celebrating||transitioning||index>=total;
    $('answer').disabled=locked;
    $('check').disabled=locked;
    $('skip').disabled=locked||skips>=3;
+   keypadButtons.forEach(button=>{button.disabled=locked;});
   }
   function updateCountdown(){
    $('timer').textContent=`⏱ ${timeLeft} s`;
@@ -113,6 +115,23 @@
     if(index<total){feedback('Neue Aufgabe – du hast wieder 30 Sekunden.');$('answer').focus();}
    },3000);
   }
+  root.querySelectorAll('[data-digit]').forEach(button=>button.addEventListener('click',()=>{
+   if(celebrating||transitioning||index>=total)return;
+   if(Date.now()>=deadline){handleTimeout();return;}
+   const value=($('answer').value+button.dataset.digit).replace(/^0+(?=\d)/,'');
+   if(value.length<=3)$('answer').value=value;
+  }));
+  root.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
+   if(celebrating||transitioning||index>=total)return;
+   if(Date.now()>=deadline){handleTimeout();return;}
+   const action=button.dataset.action;
+   if(action==='clear')$('answer').value='';
+   if(action==='backspace')$('answer').value=$('answer').value.slice(0,-1);
+   if(action==='check'){
+    if($('form').requestSubmit)$('form').requestSubmit();
+    else $('form').dispatchEvent(new Event('submit',{cancelable:true}));
+   }
+  }));
   $('form').addEventListener('submit',event=>{
    event.preventDefault();
    if(celebrating||transitioning||index>=total)return;
