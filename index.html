@@ -132,11 +132,57 @@
 </section>
 </div>
 </template>
+<template id="exercise-template">
+<div class="exercise-layout">
+<section class="welcome exercise-welcome arrive">
+<div class="eyebrow" data-role="eyebrow"></div>
+<h1 data-role="title"></h1>
+<p class="intro" data-role="intro"></p>
+<div class="reading-mascot" data-role="mascot" aria-hidden="true"></div>
+</section>
+<section class="game exercise-card arrive" aria-label="Lernübung">
+<div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
+<div class="progress" data-role="progress"></div>
+<div class="reading-emoji" data-role="emoji" aria-hidden="true"></div>
+<p class="task-label" data-role="prompt"></p>
+<p class="exercise-text" data-role="text"></p>
+<p class="translation" data-role="translation" hidden></p>
+<div class="reading-actions">
+<button class="read-button" data-role="audio" type="button">▶ Anhören</button>
+<button class="skip" data-role="translate" type="button" aria-expanded="false">Bedeutung anzeigen</button>
+</div>
+<p class="feedback exercise-audio-status" data-role="audio-status" role="status" aria-live="polite"></p>
+<div class="answer-options" data-role="options" role="group" aria-label="Antwortmöglichkeiten"></div>
+<div class="build-area" data-role="build" hidden>
+<div class="build-selected" data-role="selected" aria-live="polite"></div>
+<div class="build-tiles" data-role="tiles"></div>
+<div class="reading-actions">
+<button class="check next-button" data-role="check" type="button">Prüfen ✓</button>
+<button class="skip" data-role="reset" type="button">Zurücksetzen</button>
+</div>
+</div>
+<p class="feedback exercise-feedback" data-role="feedback" role="status" aria-live="polite"></p>
+<div class="exercise-success" data-role="success" role="status" aria-live="polite" hidden></div>
+<div class="skip-row">
+<button class="skip" data-role="prev" type="button">← Zurück</button>
+<button class="check next-button" data-role="next" type="button">Weiter →</button>
+</div>
+<div class="completion" data-role="completion" hidden>
+<strong data-role="completion-title"></strong>
+<p data-role="completion-text"></p>
+<button class="restart" data-role="restart" type="button">Noch einmal üben</button>
+</div>
+</section>
+</div>
+</template>
 <script src="js/registry.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/exercise-module.js"></script>
 <script src="js/math.js"></script>
 <script src="js/french-sentences.js"></script>
 <script src="js/french-reading.js"></script>
+<script src="js/phonics-content.js"></script>
+<script src="js/phonics.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
