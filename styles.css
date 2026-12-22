@@ -113,6 +113,9 @@ input::placeholder{color:#9daa9b}
 .module-card.number-line{background:#f2f8ff;box-shadow:7px 7px 0 #d5e3f2}
 .module-card.number-line .module-icon{background:#dcecff}
 .module-card.number-line .module-card-link{color:#356aa0}
+.module-card.quicklearn{background:#fff9e8;box-shadow:7px 7px 0 #eedca8}
+.module-card.quicklearn .module-icon{background:#ffedb5}
+.module-card.quicklearn .module-card-link{color:#8a5a00}
 .category-card h2{font:500 30px var(--font-display);margin:12px 0}
 .category-card>p{line-height:1.55;margin:0}
 .category-list{display:grid;gap:14px;margin-top:22px}
@@ -207,4 +210,11 @@ footer{max-width:1100px;margin:0 auto;padding:24px 30px;display:flex;justify-con
 @media(max-width:600px){.module-grid{grid-template-columns:1fr}.module-nav{gap:8px}.nav-button{flex:1 1 30%;padding-left:10px;padding-right:10px}.profile-grid{grid-template-columns:1fr;max-width:420px}.profile-card{min-height:0}.profile-card img{width:110px;height:110px}.category-option{grid-template-columns:auto 1fr;gap:12px}.category-option-progress{grid-column:2;justify-self:start}.category-option-icon{width:48px;height:48px}}
 @media(max-width:480px){.profile-label-small{display:none}}
 @media(max-width:480px){.answer-row{flex-direction:column}.answer-row .check{width:100%;min-height:56px}}
+.task-language{position:relative;z-index:6;display:flex;justify-content:flex-end;min-height:44px;margin:-8px -8px 8px 0}
+.language-switch{display:inline-flex;gap:4px;padding:3px;border:2px solid #a7b8a5;border-radius:14px;background:#fff}
+.language-button{min-width:48px;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-weight:900}
+.language-button.active{background:var(--green);color:#fff}
+.language-button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.quicklearn-card{border-color:#d7b65a}
+@media(pointer:coarse),(max-width:780px){.language-button{min-width:56px;min-height:50px;font-size:18px}.task-language{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

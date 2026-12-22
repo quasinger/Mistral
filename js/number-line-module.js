@@ -4,6 +4,8 @@ window.LernweltNumberLineModule=(()=>{
   const audio=window.LernweltAudio,progress=window.LernweltProgress,blocks=window.NumberLineBlocks;
   const moduleId='number-line',categoryId='default',profileId=profile.id,sessions=new Map();
   let block=null,items=[],states=[],index=0,selectedValue=null,successTimer,speechTimer,renderVersion=0;
+  const i18n=window.LernweltI18n||{setup:()=>()=>{}};
+  const localize=i18n.setup({root,profileId,moduleId,getTaskId:()=>block&&items[index]?taskId(items[index],index):'overview'});
   function make(tag,className,text){
    const element=document.createElement(tag);
    if(className)element.className=className;
@@ -128,9 +130,9 @@ window.LernweltNumberLineModule=(()=>{
   }
   function render(){
    renderVersion++;cancelTimers();$('success').hidden=true;$('audio-status').hidden=true;
-   if(!block){renderBlocks();return;}
+   if(!block){renderBlocks();localize();return;}
    $('block-view').hidden=true;$('game').hidden=false;$('welcome').hidden=false;$('block-back').hidden=false;
-   renderTask();
+   renderTask();localize();
   }
   function selectValue(value){
    const state=states[index];
@@ -138,7 +140,7 @@ window.LernweltNumberLineModule=(()=>{
    selectedValue=value;render();
   }
   function dropOnTarget(){
-   if(!selectedValue){$('feedback').textContent='Wähle zuerst eine Zahl aus.';$('feedback').className='feedback exercise-feedback error';return;}
+   if(!selectedValue){$('feedback').textContent='Wähle zuerst eine Zahl aus.';$('feedback').className='feedback exercise-feedback error';localize();return;}
    dropValue(selectedValue);
   }
   function dropValue(value){
@@ -151,11 +153,11 @@ window.LernweltNumberLineModule=(()=>{
   }
   function showSuccess(){
    $('success').textContent='★ Zahl richtig platziert!';$('success').hidden=false;audio.playPreview();
-   clearTimeout(successTimer);successTimer=setTimeout(()=>{$('success').hidden=true;},700);
+   clearTimeout(successTimer);successTimer=setTimeout(()=>{$('success').hidden=true;},700);localize();
   }
   function audioError(version){
    if(version!==renderVersion)return;
-   $('audio-status').hidden=false;$('audio-status').textContent='Das Vorlesen hat nicht funktioniert. Du kannst die Erklärung auch lesen.';$('audio-status').className='feedback error';
+   $('audio-status').hidden=false;$('audio-status').textContent='Das Vorlesen hat nicht funktioniert. Du kannst die Erklärung auch lesen.';$('audio-status').className='feedback error';localize();
   }
   function scheduleSpeech(item){
    const version=renderVersion;clearTimeout(speechTimer);
@@ -169,7 +171,9 @@ window.LernweltNumberLineModule=(()=>{
   $('prev').addEventListener('click',()=>{if(index>0){index--;selectedValue=null;render();}});
   $('next').addEventListener('click',()=>{if(index<items.length-1){index++;selectedValue=null;render();}});
   $('restart').addEventListener('click',()=>{
-   const message='Möchtest du diesen Block zurücksetzen? Alle Häkchen und Datumswerte in diesem Block werden gelöscht.';
+   const german='Möchtest du diesen Block zurücksetzen? Alle Häkchen und Datumswerte in diesem Block werden gelöscht.';
+   const language=typeof i18n.get==='function'?i18n.get(profileId,moduleId,taskId(items[index],index)):'de';
+   const message=typeof i18n.translate==='function'?i18n.translate(language,german)||german:german;
    if(typeof window.confirm==='function'&&!window.confirm(message))return;
    progress.clearBlock(profileId,moduleId,categoryId,block.id);sessions.delete(sessionKey());selectedValue=null;states=freshStates();index=0;render();
   });

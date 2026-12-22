@@ -1,4 +1,4 @@
-const CACHE='lernreise-v10';
+const CACHE='lernreise-v11';
 const ASSETS=[
  './',
  './index.html',
@@ -11,6 +11,7 @@ const ASSETS=[
  './avatar-princess.svg',
  './avatar-fairy.svg',
  './js/registry.js',
+ './js/i18n.js',
  './js/profiles.js',
  './js/progress.js',
  './js/audio.js',
@@ -35,6 +36,8 @@ const ASSETS=[
  './js/logic-blocks.js',
  './js/logic-module.js',
  './js/logic.js',
+ './js/quicklearn-module.js',
+ './js/quicklearn.js',
  './js/offline.js',
  './js/app.js'
 ];

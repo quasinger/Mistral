@@ -5,6 +5,8 @@ window.LernweltLogicModule=(()=>{
   const categories=window.LernweltLogicBlocks.forLevel(profile.level),moduleId='logic',profileId=profile.id;
   const sessions=new Map();
   let category=null,block=null,items=[],states=[],index=0,successTimer,speechTimer,renderVersion=0;
+  const i18n=window.LernweltI18n||{setup:()=>()=>{}};
+  const localize=i18n.setup({root,profileId,moduleId,getTaskId:()=>category&&block&&items[index]?taskId(items[index],index):'overview'});
   function make(tag,className,text){
    const element=document.createElement(tag);
    if(className)element.className=className;
@@ -177,21 +179,21 @@ window.LernweltLogicModule=(()=>{
   }
   function render(){
    renderVersion++;cancelTimers();$('success').hidden=true;$('audio-status').hidden=true;
-   if(!category){renderCategories();return;}
-   if(!block){renderBlocks();return;}
+   if(!category){renderCategories();localize();return;}
+   if(!block){renderBlocks();localize();return;}
    $('category-view').hidden=true;$('block-view').hidden=true;$('game').hidden=false;$('welcome').hidden=false;
    $('category-back').hidden=false;$('category-back').textContent='← Blöcke';
-   setWelcome(category);renderTask();
+   setWelcome(category);renderTask();localize();
   }
   function showSuccess(){
    $('success').textContent='★ Logisch gelöst!';$('success').hidden=false;audio.playPreview();
-   clearTimeout(successTimer);successTimer=setTimeout(()=>{$('success').hidden=true;},700);
+   clearTimeout(successTimer);successTimer=setTimeout(()=>{$('success').hidden=true;},700);localize();
   }
   function audioError(version){
    if(version!==renderVersion)return;
    $('audio-status').hidden=false;
    $('audio-status').textContent='Das Vorlesen hat nicht funktioniert. Du kannst die Erklärung auch lesen.';
-   $('audio-status').className='feedback error';
+   $('audio-status').className='feedback error';localize();
   }
   function scheduleSpeech(item){
    const version=renderVersion;
@@ -221,7 +223,9 @@ window.LernweltLogicModule=(()=>{
   $('prev').addEventListener('click',()=>{if(index>0){index--;render();}});
   $('next').addEventListener('click',()=>{if(index<items.length-1){index++;render();}});
   $('restart').addEventListener('click',()=>{
-   const message='Möchtest du diesen Block zurücksetzen? Alle Häkchen und Datumswerte in diesem Block werden gelöscht.';
+   const german='Möchtest du diesen Block zurücksetzen? Alle Häkchen und Datumswerte in diesem Block werden gelöscht.';
+   const language=typeof i18n.get==='function'?i18n.get(profileId,moduleId,taskId(items[index],index)):'de';
+   const message=typeof i18n.translate==='function'?i18n.translate(language,german)||german:german;
    if(typeof window.confirm==='function'&&!window.confirm(message))return;
    progress.clearBlock(profileId,moduleId,category.id,block.id);sessions.delete(sessionKey());
    states=freshStates();index=0;render();

@@ -6,6 +6,9 @@
   let states=[];
   const $=id=>root.querySelector(`#${id}`);
   const audio=window.LernweltAudio;
+  const profileId=profile&&profile.id||'default';
+  const i18n=window.LernweltI18n||{setup:()=>()=>{}};
+  const localize=i18n.setup({root,profileId,moduleId:'reading',getTaskId:()=>`reading-${index+1}`});
   $('reading-eyebrow').textContent=`Französisch · ${level}`;
   $('reading-level').textContent=level;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,6 +36,7 @@
     button.className='answer-listen'+(active?' speaking':'');
     button.setAttribute('aria-label',active?`Vorlesen der Antwort ${i+1} stoppen`:`Antwort ${i+1} vorlesen: ${answer}`);
    });
+   localize();
   }
   function setSpeech(value){
    activeSpeech=value;updateSpeechButtons();
@@ -50,10 +54,12 @@
     $('reading-status').textContent='Klicke auf „Vorlesen“ oder höre dir eine Antwort an.';
     $('reading-status').className='feedback';
    }
+   localize();
   }
   function updateScore(){
    $('reading-score').textContent=`✓ ${solvedCount()}/${sentences.length}`;
    $('reading-score').setAttribute('aria-label',`${solvedCount()} von ${sentences.length} Fragen gelöst`);
+   localize();
   }
   function updateProgress(){
    $('reading-progress').replaceChildren(...sentences.map((_,i)=>{
@@ -63,11 +69,13 @@
     return el;
    }));
    $('reading-progress').setAttribute('aria-label',`Satz ${index+1} von ${sentences.length}; ${solvedCount()} Fragen gelöst`);
+   localize();
   }
   function updateCompletion(){
    const complete=solvedCount()===sentences.length;
    $('reading-completion').hidden=!complete;
    if(complete)$('completion-text').textContent=`Du hast ${firstTryCount()} von ${sentences.length} Fragen beim ersten Versuch richtig beantwortet.`;
+   localize();
   }
   function hideCelebration(){
    clearTimeout(celebrationTimer);
@@ -98,7 +106,7 @@
    if(activeSpeech===key){
     audio.cancelSpeech();setSpeech(null);
     $('reading-status').textContent='Vorlesen gestoppt.';
-    $('reading-status').className='feedback';
+    $('reading-status').className='feedback';localize();
     return;
    }
    const started=audio.speak(sentences[index].answers[i],{
@@ -108,24 +116,24 @@
      if(activeSpeech!==key)return;
      setSpeech(null);
      $('reading-status').textContent='Die Antwort wurde vorgelesen.';
-     $('reading-status').className='feedback success';
+     $('reading-status').className='feedback success';localize();
     },
     onError:()=>{
      if(activeSpeech!==key)return;
      setSpeech(null);
      $('reading-status').textContent='Die Antwort konnte nicht vorgelesen werden.';
-     $('reading-status').className='feedback error';
+     $('reading-status').className='feedback error';localize();
     }
    });
    if(!started){
     setSpeech(null);
     $('reading-status').textContent='Die Antwort kann gerade nicht vorgelesen werden.';
-    $('reading-status').className='feedback error';
+    $('reading-status').className='feedback error';localize();
     return;
    }
    setSpeech(key);
    $('reading-status').textContent=audio.hasFrenchVoice()?'Die Antwort wird auf Französisch vorgelesen.':'Keine französische Stimme gefunden. Die Aussprache kann abweichen.';
-   $('reading-status').className='feedback';
+   $('reading-status').className='feedback';localize();
   }
   function renderOptions(){
    const sentence=sentences[index],state=states[index];
@@ -154,7 +162,7 @@
     $('question-feedback').textContent='Lies oder höre den Satz und wähle eine Antwort.';
     $('question-feedback').className='feedback question-feedback';
    }
-   updateSpeechButtons();
+   updateSpeechButtons();localize();
   }
   function answerQuestion(selected){
    const sentence=sentences[index],state=states[index];
@@ -180,13 +188,13 @@
    $('reading-prev').disabled=index===0;
    $('reading-next').disabled=index===sentences.length-1;
    updateScore();updateProgress();updateCompletion();renderOptions();
-   updateAudioState(audio.isEnabled());
+   updateAudioState(audio.isEnabled());localize();
   }
   $('read-sentence').addEventListener('click',()=>{
    if(activeSpeech==='sentence'){
     audio.cancelSpeech();setSpeech(null);
     $('reading-status').textContent='Vorlesen gestoppt.';
-    $('reading-status').className='feedback';
+    $('reading-status').className='feedback';localize();
     return;
    }
    const started=audio.speak(sentences[index].text,{
@@ -196,30 +204,30 @@
      if(activeSpeech!=='sentence')return;
      setSpeech(null);
      $('reading-status').textContent='Fertig vorgelesen. Du kannst den Satz noch einmal anhören.';
-     $('reading-status').className='feedback success';
+     $('reading-status').className='feedback success';localize();
     },
     onError:()=>{
      if(activeSpeech!=='sentence')return;
      setSpeech(null);
      $('reading-status').textContent='Das Vorlesen hat nicht funktioniert. Bitte versuche es erneut.';
-     $('reading-status').className='feedback error';
+     $('reading-status').className='feedback error';localize();
     }
    });
    if(!started){
     setSpeech(null);
     $('reading-status').textContent='Der Satz kann gerade nicht vorgelesen werden.';
-    $('reading-status').className='feedback error';
+    $('reading-status').className='feedback error';localize();
     return;
    }
    setSpeech('sentence');
    $('reading-status').textContent=audio.hasFrenchVoice()?'Der Satz wird auf Französisch vorgelesen.':'Keine französische Stimme gefunden. Die Aussprache kann abweichen.';
-   $('reading-status').className='feedback';
+   $('reading-status').className='feedback';localize();
   });
   $('translate-sentence').addEventListener('click',()=>{
    const show=$('reading-translation').hidden;
    $('reading-translation').hidden=!show;
    $('translate-sentence').textContent=show?'Bedeutung ausblenden':'Bedeutung anzeigen';
-   $('translate-sentence').setAttribute('aria-expanded',String(show));
+   $('translate-sentence').setAttribute('aria-expanded',String(show));localize();
   });
   $('reading-prev').addEventListener('click',()=>{
    if(index===0)return;

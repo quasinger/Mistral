@@ -49,6 +49,7 @@
 </svg>
 </section>
 <section class="game arrive" aria-label="Rechenspiel" style="animation-delay:.1s">
+<div class="task-language" data-role="language"></div>
 <div class="game-top"><span id="task-number">Aufgabe 1 von 10</span><span class="timer" id="timer" role="timer" aria-live="off" aria-label="Noch 30 Sekunden">⏱ 30 s</span><span class="score" id="score">★ 0 Sterne</span></div>
 <div class="progress" id="progress" aria-label="Fortschritt"></div>
 <div id="play">
@@ -122,6 +123,7 @@
 <div class="reading-mascot" aria-hidden="true">📖</div>
 </section>
 <section class="game reading-card arrive" aria-label="Französische Leseübungen" style="animation-delay:.1s">
+<div class="task-language" data-role="language"></div>
 <div class="game-top"><span id="reading-count">Satz 1 von 50</span><span class="score" id="reading-score">✓ 0/50</span><span class="level" id="reading-level">CE1</span></div>
 <div class="progress" id="reading-progress" aria-label="Satz 1 von 50"></div>
 <div class="reading-emoji" id="reading-emoji" aria-hidden="true">🐱</div>
@@ -169,6 +171,7 @@
 <div class="reading-mascot" data-role="mascot" aria-hidden="true"></div>
 </section>
 <section class="game exercise-card arrive" data-role="game" aria-label="Lernübung">
+<div class="task-language" data-role="language"></div>
 <button class="skip category-back" data-role="category-back" type="button" hidden>← Alle Kategorien</button>
 <div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
 <div class="progress" data-role="progress"></div>
@@ -220,6 +223,7 @@
 <div class="reading-mascot" data-role="mascot" aria-hidden="true">📏</div>
 </section>
 <section class="game exercise-card arrive" data-role="game" aria-label="Zahlenstrahl-Aufgabe" hidden>
+<div class="task-language" data-role="language"></div>
 <button class="skip category-back" data-role="block-back" type="button">← Blöcke</button>
 <div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
 <div class="task-list" data-role="task-list" role="group" aria-label="Aufgaben in diesem Block"></div>
@@ -257,6 +261,7 @@
 <div class="reading-mascot" data-role="mascot" aria-hidden="true">🧠</div>
 </section>
 <section class="game exercise-card arrive" data-role="game" aria-label="Logikaufgabe" hidden>
+<div class="task-language" data-role="language"></div>
 <button class="skip category-back" data-role="category-back" type="button">← Blöcke</button>
 <div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
 <div class="task-list" data-role="task-list" role="group" aria-label="Aufgaben in diesem Block"></div>
@@ -294,7 +299,41 @@
 </section>
 </div>
 </template>
+<template id="quicklearn-template">
+<div class="exercise-layout quicklearn-layout">
+<section class="welcome exercise-welcome arrive">
+<div class="eyebrow" data-role="eyebrow"></div>
+<h1 data-role="title"></h1>
+<p class="intro" data-role="intro"></p>
+<div class="reading-mascot" data-role="mascot" aria-hidden="true">⚡</div>
+</section>
+<section class="game exercise-card arrive quicklearn-card" data-role="game" aria-label="Lernblitz Quicklearn">
+<div class="task-language" data-role="language"></div>
+<div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
+<div class="task-list" data-role="task-list" role="group" aria-label="Aufgaben in dieser Lernblitz-Runde"></div>
+<p class="task-date" data-role="task-date" aria-live="polite"></p>
+<div class="reading-emoji" data-role="emoji" aria-hidden="true">⚡</div>
+<p class="task-label" data-role="prompt"></p>
+<p class="exercise-text" data-role="text"></p>
+<p class="feedback exercise-audio-status" data-role="audio-status" role="status" aria-live="polite" hidden></p>
+<button class="check next-button memorize-button" data-role="memorize" type="button" hidden>Gemerkt – Antworten zeigen</button>
+<div class="answer-options" data-role="options" role="group" aria-label="Antwortmöglichkeiten"></div>
+<p class="feedback exercise-feedback" data-role="feedback" role="status" aria-live="polite"></p>
+<div class="exercise-success" data-role="success" role="status" aria-live="polite" hidden></div>
+<div class="skip-row">
+<button class="skip" data-role="prev" type="button">← Zurück</button>
+<button class="check next-button" data-role="next" type="button">Weiter →</button>
+</div>
+<div class="completion" data-role="completion" hidden>
+<strong>Lernblitz geschafft! 🎉</strong>
+<p data-role="completion-text"></p>
+<button class="restart" data-role="restart" type="button">Neu mischen</button>
+</div>
+</section>
+</div>
+</template>
 <script src="js/registry.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/profiles.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/audio.js"></script>
@@ -319,6 +358,8 @@
 <script src="js/logic-blocks.js"></script>
 <script src="js/logic-module.js"></script>
 <script src="js/logic.js"></script>
+<script src="js/quicklearn-module.js"></script>
+<script src="js/quicklearn.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/app.js"></script>
 </body>

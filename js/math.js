@@ -1,6 +1,7 @@
 (()=>{
- function mount(root){
+ function mount(root,profile){
   const total=10,taskSeconds=30;
+  const profileId=profile&&profile.id||'default';
   let tasks=[],index=0,stars=0,skips=0,timeouts=0,timeLeft=taskSeconds,deadline=0,countdownTimer,timeoutTimer;
   let celebrating=false,transitioning=false,celebrationTimer,wrongAnswerTimer;
   const $=id=>root.querySelector(`#${id}`);
@@ -8,6 +9,8 @@
   const random=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer=window.matchMedia('(pointer:coarse)').matches;
+  const i18n=window.LernweltI18n||{setup:()=>()=>{}};
+  const localize=i18n.setup({root,profileId,moduleId:'math',getTaskId:()=>index<total?`math-${index+1}`:'math-end'});
   $('answer').readOnly=coarsePointer;
   $('answer').inputMode=coarsePointer?'none':'numeric';
   $('answer').setAttribute('aria-readonly',String(coarsePointer));
@@ -29,6 +32,7 @@
    $('feedback').className='feedback '+type;
    $('feedback').setAttribute('role',wrong?'alert':'status');
    $('feedback').setAttribute('aria-live',wrong?'assertive':'polite');
+   localize();
   }
   function clearWrongHighlight(){
    $('answer').className='';
@@ -58,6 +62,7 @@
   }
   function updateScore(){
    $('score').textContent=`★ ${stars} ${stars===1?'Stern':'Sterne'}`;
+   localize();
   }
   function setControls(){
    const locked=celebrating||transitioning||index>=total;
@@ -70,6 +75,7 @@
    $('timer').textContent=`⏱ ${timeLeft} s`;
    $('timer').setAttribute('aria-label',`Noch ${timeLeft} ${timeLeft===1?'Sekunde':'Sekunden'}`);
    $('timer').className='timer'+(timeLeft<=10?' warning':'');
+   localize();
   }
   function stopCountdown(){
    clearInterval(countdownTimer);
@@ -99,13 +105,13 @@
     $('play').hidden=true;$('end').hidden=false;
     $('task-number').textContent='Ziel erreicht!';
     $('summary').textContent=`Du hast ${stars} von ${total} Aufgaben richtig gelöst und ${skips} ${skips===1?'Aufgabe':'Aufgaben'} übersprungen. Bei ${timeouts} ${timeouts===1?'Aufgabe':'Aufgaben'} lief die Zeit ab. Toll, dass du geübt hast!`;
-    $('restart').focus();return;
+    $('restart').focus();localize();return;
    }
    $('task-number').textContent=`Aufgabe ${index+1} von ${total}`;
    const t=tasks[index];
    $('equation').textContent=`${t.a} ${t.op} ${t.b} = ?`;
    $('answer').value='';clearWrongHighlight();
-   startCountdown();
+   startCountdown();localize();
   }
   function showCelebration(){
    const container=$('confetti');

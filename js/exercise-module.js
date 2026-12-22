@@ -14,9 +14,12 @@ window.LernweltExercises=(()=>{
    return element;
   };
   const audio=window.LernweltAudio;
+  const profileId=profile&&profile.id||'default';
   const join=config.join||'';
   const language=config.language||'fr';
   let index=0,states=[],activeSpeech=false,successTimer,feedbackSpeechTimer,renderVersion=0;
+  const i18n=window.LernweltI18n||{setup:()=>()=>{}};
+  const localize=i18n.setup({root,profileId,moduleId:config.id,getTaskId:()=>items[index]?`${config.id}-${items[index].id||index+1}`:'overview'});
   function freshStates(){
    return items.map(()=>({solved:false,firstTry:false,attempts:0,wrong:new Set(),selected:[],answersVisible:false}));
   }
@@ -32,6 +35,7 @@ window.LernweltExercises=(()=>{
    $('audio').disabled=!supported;
    $('audio').textContent=activeSpeech?'■ Stopp':config.audioLabel||'▶ Anhören';
    $('audio').className='read-button'+(activeSpeech?' speaking':'');
+   localize();
   }
   function updateAudioState(enabled){
    const item=currentItem();
@@ -50,10 +54,12 @@ window.LernweltExercises=(()=>{
     $('audio-status').textContent=config.audioPrompt||'Klicke auf „Anhören“, um die Aufgabe zu hören.';
     $('audio-status').className='feedback';
    }
+   localize();
   }
   function updateScore(){
    $('score').textContent=`✓ ${solvedCount()}/${items.length}`;
    $('score').setAttribute('aria-label',`${solvedCount()} von ${items.length} Aufgaben gelöst`);
+   localize();
   }
   function updateProgress(){
    $('progress').replaceChildren(...items.map((_,i)=>{
@@ -63,11 +69,13 @@ window.LernweltExercises=(()=>{
     return element;
    }));
    $('progress').setAttribute('aria-label',`Aufgabe ${index+1} von ${items.length}; ${solvedCount()} gelöst`);
+   localize();
   }
   function updateCompletion(){
    const complete=solvedCount()===items.length;
    $('completion').hidden=!complete;
    if(complete)$('completion-text').textContent=`Du hast ${firstTryCount()} von ${items.length} Aufgaben beim ersten Versuch richtig gelöst.`;
+   localize();
   }
   function tileOrder(item){
    const indices=item.parts.map((_,i)=>i);
@@ -181,7 +189,7 @@ window.LernweltExercises=(()=>{
    renderVersion++;clearTimeout(successTimer);clearTimeout(feedbackSpeechTimer);
    audio.cancelSpeech();activeSpeech=false;
    $('success').hidden=true;
-   if(categories&&!activeCategory){renderCategories();return;}
+   if(categories&&!activeCategory){renderCategories();localize();return;}
    $('category-view').hidden=true;$('game').hidden=false;$('welcome').hidden=false;$('category-back').hidden=!categories;
    const item=currentItem(),state=currentState();
    $('count').textContent=`${config.countNoun||'Aufgabe'} ${index+1} von ${items.length}`;
@@ -202,6 +210,7 @@ window.LernweltExercises=(()=>{
    $('next').disabled=index===items.length-1;
    updateScore();updateProgress();updateCompletion();renderOptions();renderFeedback();updateAudioState(audio.isEnabled());
    if(categories)sessions.set(activeCategory.id,{states,index});
+   localize();
   }
   function showSuccess(){
    $('success').textContent=config.successText||'★ Richtig!';
@@ -209,12 +218,13 @@ window.LernweltExercises=(()=>{
    if(config.sound!==false)audio.playPreview();
    clearTimeout(successTimer);
    successTimer=setTimeout(()=>{$('success').hidden=true;},config.successDuration||700);
+   localize();
   }
   function feedbackAudioError(version){
    if(version!==renderVersion)return;
    $('audio-status').hidden=false;
    $('audio-status').textContent='Das Vorlesen hat nicht funktioniert. Du kannst die Erklärung auch lesen.';
-   $('audio-status').className='feedback error';
+   $('audio-status').className='feedback error';localize();
   }
   function scheduleFeedbackSpeech(){
    if(!config.feedbackAudio)return;
@@ -255,7 +265,7 @@ window.LernweltExercises=(()=>{
    const item=currentItem();
    if(activeSpeech){
     audio.cancelSpeech();activeSpeech=false;updateSpeechButton();
-    $('audio-status').textContent='Vorlesen gestoppt.';$('audio-status').className='feedback';
+    $('audio-status').textContent='Vorlesen gestoppt.';$('audio-status').className='feedback';localize();
     return;
    }
    const version=renderVersion;
@@ -265,32 +275,32 @@ window.LernweltExercises=(()=>{
     onEnd:()=>{
      if(version!==renderVersion||!activeSpeech)return;
      activeSpeech=false;updateSpeechButton();
-     $('audio-status').textContent='Fertig vorgelesen.';$('audio-status').className='feedback success';
+     $('audio-status').textContent='Fertig vorgelesen.';$('audio-status').className='feedback success';localize();
     },
     onError:()=>{
      if(version!==renderVersion||!activeSpeech)return;
      activeSpeech=false;updateSpeechButton();
-     $('audio-status').textContent='Das Vorlesen hat nicht funktioniert.';$('audio-status').className='feedback error';
+     $('audio-status').textContent='Das Vorlesen hat nicht funktioniert.';$('audio-status').className='feedback error';localize();
     }
    });
    if(!started){
     activeSpeech=false;updateSpeechButton();
-    $('audio-status').textContent='Die Aufgabe kann gerade nicht vorgelesen werden.';$('audio-status').className='feedback error';
+    $('audio-status').textContent='Die Aufgabe kann gerade nicht vorgelesen werden.';$('audio-status').className='feedback error';localize();
     return;
    }
    activeSpeech=true;updateSpeechButton();
    $('audio-status').textContent=audio.hasFrenchVoice()?config.speakingText||'Die Aufgabe wird vorgelesen.':'Keine französische Stimme gefunden. Die Aussprache kann abweichen.';
-   $('audio-status').className='feedback';
+   $('audio-status').className='feedback';localize();
   }
   $('audio').addEventListener('click',speakCurrent);
   $('translate').addEventListener('click',()=>{
    const show=$('translation').hidden;
    $('translation').hidden=!show;
    $('translate').textContent=show?config.translateHideLabel||'Bedeutung ausblenden':config.translateLabel||'Bedeutung anzeigen';
-   $('translate').setAttribute('aria-expanded',String(show));
+   $('translate').setAttribute('aria-expanded',String(show));localize();
   });
   $('check').addEventListener('click',checkBuild);
-  $('reset').addEventListener('click',()=>{currentState().selected=[];renderBuild();});
+  $('reset').addEventListener('click',()=>{currentState().selected=[];renderBuild();localize();});
   $('memorize').addEventListener('click',()=>{
    const item=currentItem(),state=currentState();
    if(!item||!item.memorize||state.answersVisible)return;

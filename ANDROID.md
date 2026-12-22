@@ -51,7 +51,7 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Profilwahl | App im Hoch- und Querformat öffnen | Kind 1 mit Prinzessin/CP und Kind 2 mit Fee/CE1 sind groß und deutlich auswählbar | ☐ |
 | Profilwechsel | Über das Avatar-Symbol in der Kopfzeile das andere Kind wählen | Auswahl erscheint erneut; Avatar, Niveau und Modulangebot wechseln passend | ☐ |
 | Profil-Speicherung | App nach der Profilwahl vollständig schließen und neu öffnen | Das gewählte Profil wird lokal wiederverwendet | ☐ |
-| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt sieben Module; CP zeigt fünf Module ohne Satzbau-Werkstatt und Zahlenstrahl | ☐ |
+| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt acht Module; CP zeigt sechs Module ohne Satzbau-Werkstatt und Zahlenstrahl | ☐ |
 | Navigation | Jedes für das gewählte Profil freigeschaltete Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen; CP kann Satzbau und Zahlenstrahl nicht aufrufen und erhält leichte Logik-Spiele | ☐ |
 | Touch-Bedienung | Alle wichtigen Schaltflächen mit dem Finger bedienen | Keine zu kleinen Ziele, keine Doppel-tap-Zooms | ☐ |
 | Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
@@ -66,6 +66,8 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Zahlenstrahl | Im CE1-Profil Blöcke mit 1er-, 10er- und 100er-Schritten öffnen und Zahlen platzieren | 20 Blöcke mit je 20 Aufgaben; Drag & Drop und die Touch-Alternative „Zahl, dann Ziel“ funktionieren; Häkchen und Datum werden gespeichert; das Modul fehlt bei CP | ☐ |
 | Logik-Spiele & Logik-Detektive | In beiden Profilen Kategorien, Blöcke und Aufgaben öffnen und zwischen ihnen wechseln | Pro Kategorie 20 Blöcke mit je 20 unterschiedlichen Aufgaben (2000 pro Profil); CP-Varianten bleiben leicht; Antwortschaltflächen, Merkschritt und deutsche Erklärungs-Audio funktionieren | ☐ |
 | Fortschrittsmarkierungen | Aufgaben lösen, Block abschließen, App neu starten und danach einen Block zurücksetzen | Einzelne Aufgaben zeigen Häkchen und Datum; abgeschlossene Blöcke zeigen Häkchen und Abschlussdatum; nach Neustart bleibt alles erhalten; Reset löscht nach Bestätigung nur den aktuellen Block | ☐ |
+| Sprache pro Aufgabe | In mehreren Modulen DE/FR umschalten, Aufgabe wechseln und App neu starten | Schalter sitzt oben rechts; Bedienung und allgemeine Rückmeldungen wechseln; Lerninhalt und Audioinhalt bleiben unverändert; Timer und Eingabe bleiben erhalten; die Wahl wird pro Kind und Aufgabe gespeichert | ☐ |
+| Lernblitz | In beiden Profilen eine Runde starten und „Neu mischen“ wählen | 30 eindeutige Aufgaben aus 25 Logik- und 5 Mathematikaufgaben; CP/CE1-Inhalte passen; Merkschritt, Audio, Häkchen und neue Mischung funktionieren | ☐ |
 | Ton-Schalter | Ton aus- und wieder einschalten | Toneffekte und Sprachausgabe reagieren korrekt | ☐ |
 | Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Profilwahl beziehungsweise gespeichertes Profil und alle lokalen Dateien laden ohne Netz | ☐ |
 | Offline-Profile | Im Flugmodus beide Profile nacheinander auswählen und wechseln | Prinzessin, Fee, CP-Inhalte und CE1-Inhalte laden ohne Netz | ☐ |
@@ -99,4 +101,4 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v10`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v11`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
