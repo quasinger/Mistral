@@ -1,0 +1,26 @@
+# Lernreise
+
+Eine kleine Lernanwendung mit modularer Startseite. Sie benötigt keinen Build-Schritt und keinen Server.
+
+## Lokal öffnen
+
+1. Den gesamten Projektordner herunterladen.
+2. `index.html` in einem aktuellen Browser öffnen.
+
+Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css` und die Skripte aus `js/` nach.
+
+## Vorhandene Module
+
+- **Rechenreise:** Plus und Minus mit 30 Sekunden pro Aufgabe, Erfolgsanimation und Soundeffekten.
+- **Französisch lesen:** Acht kurze Sätze auf CE1-Niveau mit deutscher Übersetzung und Vorlesen über die französische Browser-Stimme.
+
+Die Sprachwiedergabe verwendet `SpeechSynthesis` mit `fr-FR`. Ob eine französische Stimme verfügbar ist, hängt vom Browser und vom Betriebssystem ab.
+
+## Weiteres Modul ergänzen
+
+1. In `index.html` ein `<template>` mit einer eindeutigen ID und den Elementen des Moduls anlegen.
+2. Eine neue JavaScript-Datei unter `js/` erstellen und das Modul über `window.Lernwelt.register(...)` registrieren.
+3. Dabei `id`, `navLabel`, `title`, `description`, `icon`, `theme`, `templateId` und `mount` angeben.
+4. Die neue Skriptdatei in `index.html` **vor** `js/app.js` einbinden.
+
+`mount(root)` erhält den eingeblendeten Modulbereich. Optional kann es eine Cleanup-Funktion zurückgeben. Diese wird beim Modulwechsel aufgerufen, um Timer, Ereignisse oder Sprachausgabe zu beenden. Startseiten-Kachel und Navigationspunkt werden automatisch aus der Registrierung erzeugt.
