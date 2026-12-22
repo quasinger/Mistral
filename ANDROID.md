@@ -51,8 +51,8 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Profilwahl | App im Hoch- und Querformat öffnen | Kind 1 mit Prinzessin/CP und Kind 2 mit Fee/CE1 sind groß und deutlich auswählbar | ☐ |
 | Profilwechsel | Über das Avatar-Symbol in der Kopfzeile das andere Kind wählen | Auswahl erscheint erneut; Avatar, Niveau und Modulangebot wechseln passend | ☐ |
 | Profil-Speicherung | App nach der Profilwahl vollständig schließen und neu öffnen | Das gewählte Profil wird lokal wiederverwendet | ☐ |
-| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt sechs Module; CP zeigt fünf Module ohne Satzbau-Werkstatt | ☐ |
-| Navigation | Jedes für das gewählte Profil freigeschaltete Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen; CP kann Satzbau nicht aufrufen und erhält leichte Logik-Spiele | ☐ |
+| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt sieben Module; CP zeigt fünf Module ohne Satzbau-Werkstatt und Zahlenstrahl | ☐ |
+| Navigation | Jedes für das gewählte Profil freigeschaltete Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen; CP kann Satzbau und Zahlenstrahl nicht aufrufen und erhält leichte Logik-Spiele | ☐ |
 | Touch-Bedienung | Alle wichtigen Schaltflächen mit dem Finger bedienen | Keine zu kleinen Ziele, keine Doppel-tap-Zooms | ☐ |
 | Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
 | Android-Tastatur | Das Antwortfeld auf dem Touch-Gerät antippen | Die Systemtastatur erscheint nicht; das App-Zahlenfeld bleibt voll bedienbar | ☐ |
@@ -63,7 +63,9 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Laute & Silben | Im CP- und CE1-Profil Hör-, Silben- und Wortbauaufgaben bearbeiten | CP zeigt 16 ausgewählte Aufgaben, CE1 zeigt 30; Audio, Bausteine und Feedback funktionieren | ☐ |
 | Satzbau | Im CE1-Profil einen Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft; das Modul fehlt bei CP | ☐ |
 | Zahlen | Im CP- und CE1-Profil Auswahl-, Größen- und Geometrieaufgaben beantworten | CP zeigt 20 Aufgaben bis 100, CE1 zeigt 30 Aufgaben bis 1000; Feedback funktioniert ohne obligatorisches Audio | ☐ |
-| Logik-Spiele & Logik-Detektive | In beiden Profilen alle fünf Kategorien öffnen, Antworten auswählen und zwischen Kategorien wechseln | CP zeigt je 10 besonders leichte Aufgaben (50 gesamt), CE1 je 20 (100 gesamt); Antwortschaltflächen, Merkschritt und Kategorie-Fortschritt funktionieren; nach richtiger Auswahl wird die Erklärung auf Deutsch vorgelesen | ☐ |
+| Zahlenstrahl | Im CE1-Profil Blöcke mit 1er-, 10er- und 100er-Schritten öffnen und Zahlen platzieren | 20 Blöcke mit je 20 Aufgaben; Drag & Drop und die Touch-Alternative „Zahl, dann Ziel“ funktionieren; Häkchen und Datum werden gespeichert; das Modul fehlt bei CP | ☐ |
+| Logik-Spiele & Logik-Detektive | In beiden Profilen Kategorien, Blöcke und Aufgaben öffnen und zwischen ihnen wechseln | Pro Kategorie 20 Blöcke mit je 20 unterschiedlichen Aufgaben (2000 pro Profil); CP-Varianten bleiben leicht; Antwortschaltflächen, Merkschritt und deutsche Erklärungs-Audio funktionieren | ☐ |
+| Fortschrittsmarkierungen | Aufgaben lösen, Block abschließen, App neu starten und danach einen Block zurücksetzen | Einzelne Aufgaben zeigen Häkchen und Datum; abgeschlossene Blöcke zeigen Häkchen und Abschlussdatum; nach Neustart bleibt alles erhalten; Reset löscht nach Bestätigung nur den aktuellen Block | ☐ |
 | Ton-Schalter | Ton aus- und wieder einschalten | Toneffekte und Sprachausgabe reagieren korrekt | ☐ |
 | Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Profilwahl beziehungsweise gespeichertes Profil und alle lokalen Dateien laden ohne Netz | ☐ |
 | Offline-Profile | Im Flugmodus beide Profile nacheinander auswählen und wechseln | Prinzessin, Fee, CP-Inhalte und CE1-Inhalte laden ohne Netz | ☐ |
@@ -84,6 +86,7 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Testperson |  |
 | Installation erfolgreich | ☐ Ja ☐ Nein |
 | Offline-Start erfolgreich | ☐ Ja ☐ Nein |
+| Häkchen und Datum nach Neustart erhalten | ☐ Ja ☐ Nein |
 | Französische Offline-Stimme | ☐ Ja ☐ Nein ☐ Nicht verfügbar |
 | Deutsche Offline-Stimme | ☐ Ja ☐ Nein ☐ Nicht verfügbar |
 | Gesamtergebnis | ☐ Bestanden ☐ Mit Einschränkungen ☐ Nicht bestanden |
@@ -96,4 +99,4 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v9`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v10`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.

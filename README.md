@@ -12,10 +12,18 @@ Wichtig: Nicht nur `index.html` einzeln kopieren. Die Datei lädt `styles.css`, 
 
 ## Kinderprofile
 
-- **Kind 1 · CP · Prinzessin:** Fünf Module mit Rechnen, 20 einfachen Lesesätzen, 16 Phonikaufgaben, 20 Zahlenaufgaben bis 100 und 50 besonders leichten Logikspielen. Nur die CE1-Satzbau-Werkstatt ist ausgeblendet und nicht direkt aufrufbar.
-- **Kind 2 · CE1 · Fee:** Alle sechs Module, darunter 50 Lesesätze, 30 Phonikaufgaben, 24 Satzbauaufgaben, 30 Zahlenaufgaben bis 1000 und 100 Logikaufgaben in fünf Kategorien.
+- **Kind 1 · CP · Prinzessin:** Fünf Module mit Rechnen, 20 einfachen Lesesätzen, 16 Phonikaufgaben, 20 Zahlenaufgaben bis 100 und 2000 besonders leichten Logik-Aufgaben. Nur die CE1-Satzbau-Werkstatt und der CE1-Zahlenstrahl sind ausgeblendet und nicht direkt aufrufbar.
+- **Kind 2 · CE1 · Fee:** Alle sieben Module, darunter 50 Lesesätze, 30 Phonikaufgaben, 24 Satzbauaufgaben, 30 Zahlenaufgaben bis 1000, 400 Zahlenstrahl-Aufgaben und 2000 Logik-Aufgaben in fünf Kategorien.
 - Die Auswahl wird lokal im Browser unter `lernreise.profile.v1` gespeichert. Beim nächsten Start wird das gespeicherte Profil direkt verwendet.
 - Über die Avatar-Schaltfläche in der Kopfzeile kann jederzeit das Kind gewechselt werden. Es gibt keine Konten und keine Übertragung der Profilauswahl an einen Server.
+
+## Gelöste Aufgaben und Blöcke
+
+- In den Logik-Modulen gibt es pro Kategorie **20 Blöcke mit je 20 Aufgaben**. Der Zahlenstrahl für CE1 enthält ebenfalls **20 Blöcke mit je 20 Aufgaben**.
+- Gelöste Aufgaben erhalten in der Aufgabenleiste ein **Häkchen**. Das aktuelle gelöste Aufgabenfeld zeigt zusätzlich das Datum im Format **TT.MM.JJJJ (UTC)**.
+- Abgeschlossene Blöcke werden in der Blockübersicht grün mit **Häkchen und Abschlussdatum** markiert. Das Datum entspricht der zuletzt gelösten Aufgabe des Blocks. Die Kategorieübersicht zeigt abgeschlossene Blöcke und gelöste Aufgaben insgesamt.
+- Die Fortschritte werden ausschließlich lokal unter **`lernreise.progress.v1`** gespeichert und nach Profil, Modul, Kategorie und Block getrennt. Sie bleiben nach einem Neustart erhalten, sofern der Browser lokalen Speicher erlaubt; es gibt keine Übertragung an einen Server.
+- **„Block zurücksetzen“** fragt vor dem Löschen nach einer Bestätigung. Dabei werden nur die Häkchen und Datumswerte des aktuellen Blocks entfernt.
 
 ## Tablet und Offline
 
@@ -33,9 +41,10 @@ Für Android sind PNG- und Maskable-Icons sowie eine eigene Installations- und T
 - **Laute & Silben:** 16 ausgewählte Aufgaben auf CP-Niveau oder 30 Aufgaben auf CE1-Niveau zu französischen Lauten mit Audio, erklärendem Feedback und Erstversuch-Auswertung.
 - **Satzbau-Werkstatt:** 24 Aufgaben auf CE1-Niveau zu französischer Wortstellung, Präsensformen, Einzahl und Mehrzahl, Artikeln, Adjektiven und Wortarten. Das Modul ist nur im CE1-Profil verfügbar.
 - **Zahlen:** 20 Aufgaben bis 100 auf CP-Niveau oder 30 Aufgaben bis 1000 auf CE1-Niveau zu Zahlenraum, Rechnen, Größen, Geld und Geometrie.
-- **Logik-Spiele & Logik-Detektive:** Für beide Profile gibt es dieselben fünf Kategorien: Sprachverständnis, logisches Denken, visuell-räumliches Denken, Arbeitsgedächtnis und Verarbeitungsgeschwindigkeit. **CP ab 6 Jahren** erhält 50 besonders leichte Multiple-Choice-Aufgaben mit je 10 pro Kategorie, kleinen Zahlen, vielen Bildern, Merkreihen mit zwei bis drei Elementen und Suchreihen mit fünf Zeichen. **CE1** erhält weiterhin 100 anspruchsvollere Aufgaben mit je 20 pro Kategorie. Die CE1-Aufgaben orientieren sich an IQ-Test-Formaten; eine IQ-Bewertung findet in beiden Profilen nicht statt. Bei Merkaufgaben wird die Ausgangsreihe nach einem eigenen Merkschritt ausgeblendet. Papier und Tastatur sind nicht erforderlich, und der Fortschritt bleibt beim Kategoriewechsel innerhalb der Modulnutzung erhalten. Nach jeder richtigen Auswahl wird nach der kurzen Erfolgsmelodie **„Richtig! “ plus die Erklärung** mit einer deutschen Browser-Stimme (`de-DE`) vorgelesen, sofern der Ton eingeschaltet ist. Aufgabenwechsel, Kategoriewechsel, Cleanup und „Ton aus“ brechen die Ansage ab.
+- **Zahlenstrahl:** Nur für CE1. **20 Blöcke mit je 20 Aufgaben (400 insgesamt)** zu 1er-, 10er- und 100er-Schritten. Die passende Zahl wird per **Drag & Drop** auf das Fragezeichen gezogen; auf Touch-Geräten wird alternativ erst die Zahl und dann das Zielfeld angetippt. Gelöste Aufgaben und Blöcke erhalten Häkchen und Datum.
+- **Logik-Spiele & Logik-Detektive:** Für beide Profile gibt es fünf Kategorien: Sprachverständnis, logisches Denken, visuell-räumliches Denken, Arbeitsgedächtnis und Verarbeitungsgeschwindigkeit. Jede Kategorie enthält **20 Blöcke mit je 20 unterschiedlichen Aufgaben**, also 400 Aufgaben pro Kategorie und 2000 pro Profil. Die vorhandenen Aufgaben bilden den ersten Block; weitere deterministisch erzeugte Varianten verwenden andere Zahlen, Wörter und Bilder. **CP ab 6 Jahren** bleibt bei kleinen Zahlen, kurzen Merkreihen mit zwei bis drei Elementen, Suchreihen mit fünf Zeichen und vielen Bildern. **CE1** erhält anspruchsvollere Varianten. Eine IQ-Bewertung findet nicht statt. Bei Merkaufgaben wird die Ausgangsreihe nach einem Merkschritt ausgeblendet. Nach jeder richtigen Auswahl wird **„Richtig! “ plus die Erklärung** mit deutscher Browser-Stimme (`de-DE`) vorgelesen, sofern der Ton eingeschaltet ist.
 
-Die Sprachwiedergabe verwendet `SpeechSynthesis`: französische Inhalte mit `fr-FR` und die Logik-Erklärungen mit `de-DE`. Ob passende Stimmen verfügbar sind, hängt vom Browser und vom Betriebssystem ab.
+Die Sprachwiedergabe verwendet `SpeechSynthesis`: französische Inhalte mit `fr-FR` und die Logik- sowie Zahlenstrahl-Erklärungen mit `de-DE`. Ob passende Stimmen verfügbar sind, hängt vom Browser und vom Betriebssystem ab.
 
 ## Weiteres Modul ergänzen
 

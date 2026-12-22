@@ -211,8 +211,92 @@
 </section>
 </div>
 </template>
+<template id="number-line-template">
+<div class="exercise-layout number-line-layout">
+<section class="welcome exercise-welcome arrive" data-role="welcome">
+<div class="eyebrow" data-role="eyebrow"></div>
+<h1 data-role="title"></h1>
+<p class="intro" data-role="intro"></p>
+<div class="reading-mascot" data-role="mascot" aria-hidden="true">📏</div>
+</section>
+<section class="game exercise-card arrive" data-role="game" aria-label="Zahlenstrahl-Aufgabe" hidden>
+<button class="skip category-back" data-role="block-back" type="button">← Blöcke</button>
+<div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
+<div class="task-list" data-role="task-list" role="group" aria-label="Aufgaben in diesem Block"></div>
+<p class="task-date" data-role="task-date" aria-live="polite"></p>
+<p class="task-label" data-role="prompt"></p>
+<div class="number-line" data-role="number-line" role="group" aria-label="Zahlenstrahl mit zehn Positionen"></div>
+<div class="number-tiles" data-role="number-tiles" role="group" aria-label="Zahlkärtchen"></div>
+<p class="feedback exercise-audio-status" data-role="audio-status" role="status" aria-live="polite" hidden></p>
+<p class="feedback exercise-feedback" data-role="feedback" role="status" aria-live="polite"></p>
+<div class="exercise-success" data-role="success" role="status" aria-live="polite" hidden></div>
+<div class="skip-row">
+<button class="skip" data-role="prev" type="button">← Zurück</button>
+<button class="check next-button" data-role="next" type="button">Weiter →</button>
+</div>
+<div class="completion" data-role="completion" hidden>
+<strong>Block geschafft! 🎉</strong>
+<p data-role="completion-text"></p>
+<button class="restart" data-role="restart" type="button">Block zurücksetzen</button>
+</div>
+</section>
+<section class="game category-card arrive" data-role="block-view" aria-label="Zahlenstrahl-Blöcke" hidden>
+<div class="eyebrow">CE1 · Mathematik</div>
+<h2>Wähle einen Block</h2>
+<p data-role="block-info"></p>
+<div class="category-list block-list" data-role="block-list"></div>
+</section>
+</div>
+</template>
+<template id="logic-template">
+<div class="exercise-layout logic-layout">
+<section class="welcome exercise-welcome arrive" data-role="welcome">
+<div class="eyebrow" data-role="eyebrow"></div>
+<h1 data-role="title"></h1>
+<p class="intro" data-role="intro"></p>
+<div class="reading-mascot" data-role="mascot" aria-hidden="true">🧠</div>
+</section>
+<section class="game exercise-card arrive" data-role="game" aria-label="Logikaufgabe" hidden>
+<button class="skip category-back" data-role="category-back" type="button">← Blöcke</button>
+<div class="game-top"><span data-role="count"></span><span class="score" data-role="score"></span><span class="level" data-role="level"></span></div>
+<div class="task-list" data-role="task-list" role="group" aria-label="Aufgaben in diesem Block"></div>
+<p class="task-date" data-role="task-date" aria-live="polite"></p>
+<div class="reading-emoji" data-role="emoji" aria-hidden="true"></div>
+<p class="task-label" data-role="prompt"></p>
+<p class="exercise-text" data-role="text"></p>
+<p class="feedback exercise-audio-status" data-role="audio-status" role="status" aria-live="polite" hidden></p>
+<button class="check next-button memorize-button" data-role="memorize" type="button" hidden>Gemerkt – Antworten zeigen</button>
+<div class="answer-options" data-role="options" role="group" aria-label="Antwortmöglichkeiten"></div>
+<p class="feedback exercise-feedback" data-role="feedback" role="status" aria-live="polite"></p>
+<div class="exercise-success" data-role="success" role="status" aria-live="polite" hidden></div>
+<div class="skip-row">
+<button class="skip" data-role="prev" type="button">← Zurück</button>
+<button class="check next-button" data-role="next" type="button">Weiter →</button>
+</div>
+<div class="completion" data-role="completion" hidden>
+<strong>Block geschafft! 🎉</strong>
+<p data-role="completion-text"></p>
+<button class="restart" data-role="restart" type="button">Block zurücksetzen</button>
+</div>
+</section>
+<section class="game category-card arrive" data-role="category-view" aria-label="Logik-Kategorien" hidden>
+<div class="eyebrow" data-role="category-eyebrow"></div>
+<h2>Wähle eine Kategorie</h2>
+<p data-role="category-info"></p>
+<div class="category-list" data-role="category-list"></div>
+</section>
+<section class="game category-card arrive" data-role="block-view" aria-label="Aufgabenblöcke" hidden>
+<button class="skip category-back" data-role="block-back" type="button">← Alle Kategorien</button>
+<div class="eyebrow" data-role="block-eyebrow"></div>
+<h2 data-role="block-title"></h2>
+<p data-role="block-info"></p>
+<div class="category-list block-list" data-role="block-list"></div>
+</section>
+</div>
+</template>
 <script src="js/registry.js"></script>
 <script src="js/profiles.js"></script>
+<script src="js/progress.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/exercise-module.js"></script>
 <script src="js/math.js"></script>
@@ -227,8 +311,13 @@
 <script src="js/numbers-content.js"></script>
 <script src="js/numbers-content-cp.js"></script>
 <script src="js/numbers.js"></script>
+<script src="js/number-line-content.js"></script>
+<script src="js/number-line-module.js"></script>
+<script src="js/number-line.js"></script>
 <script src="js/logic-content.js"></script>
 <script src="js/logic-content-cp.js"></script>
+<script src="js/logic-blocks.js"></script>
+<script src="js/logic-module.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/app.js"></script>
