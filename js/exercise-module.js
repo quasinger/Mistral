@@ -1,7 +1,7 @@
 window.LernweltExercises=(()=>{
  function mount(config,root,profile){
   const profileLevel=profile&&profile.level;
-  const categories=config.categories||null;
+  const categories=config.categoriesForLevel?config.categoriesForLevel(profileLevel):(config.categories||null);
   let items=categories?[]:(config.itemsForLevel?config.itemsForLevel(profileLevel):config.items);
   let activeCategory=null;
   const sessions=new Map();
@@ -139,6 +139,9 @@ window.LernweltExercises=(()=>{
    $('title').textContent=levelText(config.title,config.titleByLevel);
    $('intro').textContent=levelText(config.intro,config.introByLevel);
    $('level').textContent=levelText(config.level,config.levelByLevel);
+   const counts=[...new Set(categories.map(category=>category.items.length))];
+   $('category-eyebrow').textContent=`${categories.length} Trainingsbereiche`;
+   $('category-info').textContent=counts.length===1?`Jede Kategorie hat ${counts[0]} Aufgaben mit auswählbaren Antworten.`:'Wähle eine Kategorie mit auswählbaren Antworten.';
    $('category-list').replaceChildren(...categories.map(category=>{
     const solved=categorySolved(category),button=makeElement('button','category-option');
     button.type='button';
