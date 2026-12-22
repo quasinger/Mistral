@@ -1,4 +1,4 @@
-const CACHE='lernreise-v6';
+const CACHE='lernreise-v7';
 const ASSETS=[
  './',
  './index.html',
@@ -26,6 +26,8 @@ const ASSETS=[
  './js/numbers-content.js',
  './js/numbers-content-cp.js',
  './js/numbers.js',
+ './js/logic-content.js',
+ './js/logic.js',
  './js/offline.js',
  './js/app.js'
 ];

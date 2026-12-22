@@ -50,8 +50,8 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Profilwahl | App im Hoch- und Querformat öffnen | Kind 1 mit Prinzessin/CP und Kind 2 mit Fee/CE1 sind groß und deutlich auswählbar | ☐ |
 | Profilwechsel | Über das Avatar-Symbol in der Kopfzeile das andere Kind wählen | Auswahl erscheint erneut; Avatar, Niveau und Modulangebot wechseln passend | ☐ |
 | Profil-Speicherung | App nach der Profilwahl vollständig schließen und neu öffnen | Das gewählte Profil wird lokal wiederverwendet | ☐ |
-| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt fünf Module; CP zeigt vier Module ohne Satzbau-Werkstatt | ☐ |
-| Navigation | Jedes für das gewählte Profil freigeschaltete Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen; CP kann Satzbau nicht direkt aufrufen | ☐ |
+| Modulübersicht | Startseite mit CE1 und danach mit CP öffnen | CE1 zeigt sechs Module; CP zeigt vier Module ohne Satzbau-Werkstatt und Logik-Detektive | ☐ |
+| Navigation | Jedes für das gewählte Profil freigeschaltete Modul öffnen und zur Startseite zurückkehren | Navigation funktioniert ohne abgeschnittene Schaltflächen; CP kann Satzbau und Logik nicht direkt aufrufen | ☐ |
 | Touch-Bedienung | Alle wichtigen Schaltflächen mit dem Finger bedienen | Keine zu kleinen Ziele, keine Doppel-tap-Zooms | ☐ |
 | Rechenzahlenfeld | Ziffern eingeben, löschen, zurücksetzen und prüfen | Eingabe, Korrektur und Antwortprüfung funktionieren | ☐ |
 | Android-Tastatur | Das Antwortfeld auf dem Touch-Gerät antippen | Die Systemtastatur erscheint nicht; das App-Zahlenfeld bleibt voll bedienbar | ☐ |
@@ -62,6 +62,7 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 | Laute & Silben | Im CP- und CE1-Profil Hör-, Silben- und Wortbauaufgaben bearbeiten | CP zeigt 16 ausgewählte Aufgaben, CE1 zeigt 30; Audio, Bausteine und Feedback funktionieren | ☐ |
 | Satzbau | Im CE1-Profil einen Satz aus Wortbausteinen bilden | Leerzeichen und Satzreihenfolge werden richtig geprüft; das Modul fehlt bei CP | ☐ |
 | Zahlen | Im CP- und CE1-Profil Auswahl-, Größen- und Geometrieaufgaben beantworten | CP zeigt 20 Aufgaben bis 100, CE1 zeigt 30 Aufgaben bis 1000; Feedback funktioniert ohne obligatorisches Audio | ☐ |
+| Logik-Detektive | Im CE1-Profil alle fünf Kategorien öffnen, Antworten auswählen und zwischen Kategorien wechseln | Jede Kategorie zeigt 20 Aufgaben; Antwortschaltflächen, Merkschritt, Tipps und Kategorie-Fortschritt funktionieren; das Modul fehlt bei CP | ☐ |
 | Ton-Schalter | Ton aus- und wieder einschalten | Toneffekte und Sprachausgabe reagieren korrekt | ☐ |
 | Offline-Start | Flugmodus aktivieren und App vollständig schließen und neu öffnen | Profilwahl beziehungsweise gespeichertes Profil und alle lokalen Dateien laden ohne Netz | ☐ |
 | Offline-Profile | Im Flugmodus beide Profile nacheinander auswählen und wechseln | Prinzessin, Fee, CP-Inhalte und CE1-Inhalte laden ohne Netz | ☐ |
@@ -92,4 +93,4 @@ Auf Geräten mit primärer Touch-Bedienung (`pointer: coarse`) ist das Antwortfe
 
 ## Hinweis für spätere Veröffentlichungen
 
-Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v6`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.
+Der Service Worker verwendet derzeit den Cache-Namen `lernreise-v7`. Wenn sich Dateien für eine neue Version ändern, muss der Cache-Name erhöht werden, damit Android-Tablets die aktualisierten Dateien erhalten und alte Caches beim Aktivieren entfernt werden.

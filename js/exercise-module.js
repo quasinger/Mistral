@@ -1,15 +1,24 @@
 window.LernweltExercises=(()=>{
  function mount(config,root,profile){
   const profileLevel=profile&&profile.level;
-  const items=config.itemsForLevel?config.itemsForLevel(profileLevel):config.items;
+  const categories=config.categories||null;
+  let items=categories?[]:(config.itemsForLevel?config.itemsForLevel(profileLevel):config.items);
+  let activeCategory=null;
+  const sessions=new Map();
   const levelText=(value,byLevel)=>byLevel&&profileLevel&&byLevel[profileLevel]?byLevel[profileLevel]:value;
   const $=role=>root.querySelector(`[data-role="${role}"]`);
+  const makeElement=(tag,className,text)=>{
+   const element=document.createElement(tag);
+   if(className)element.className=className;
+   if(text!==undefined)element.textContent=text;
+   return element;
+  };
   const audio=window.LernweltAudio;
   const join=config.join||'';
   const language=config.language||'fr';
   let index=0,states=[],activeSpeech=false,successTimer,renderVersion=0;
   function freshStates(){
-   return items.map(()=>({solved:false,firstTry:false,attempts:0,wrong:new Set(),selected:[]}));
+   return items.map(()=>({solved:false,firstTry:false,attempts:0,wrong:new Set(),selected:[],answersVisible:false}));
   }
   function solvedCount(){return states.filter(state=>state.solved).length;}
   function firstTryCount(){return states.filter(state=>state.firstTry).length;}
@@ -17,6 +26,7 @@ window.LernweltExercises=(()=>{
   function currentState(){return states[index];}
   function updateSpeechButton(){
    const item=currentItem();
+   if(!item){$('audio').hidden=true;return;}
    const supported=audio.isEnabled()&&audio.speechSupported;
    $('audio').hidden=!item.audioText||config.audio===false;
    $('audio').disabled=!supported;
@@ -24,9 +34,10 @@ window.LernweltExercises=(()=>{
    $('audio').className='read-button'+(activeSpeech?' speaking':'');
   }
   function updateAudioState(enabled){
+   const item=currentItem();
+   if(!item){$('audio').hidden=true;$('audio-status').hidden=true;return;}
    if(!enabled){audio.cancelSpeech();activeSpeech=false;}
    updateSpeechButton();
-   const item=currentItem();
    $('audio-status').hidden=!item.audioText||config.audio===false;
    if(!item.audioText||config.audio===false)return;
    if(!enabled){
@@ -85,6 +96,9 @@ window.LernweltExercises=(()=>{
   }
   function renderOptions(){
    const item=currentItem(),state=currentState();
+   const waiting=item.memorize&&!state.answersVisible;
+   $('memorize').hidden=!waiting;
+   if(waiting){$('options').hidden=true;$('build').hidden=true;$('options').replaceChildren();return;}
    const build=item.type==='build';
    $('options').hidden=build;
    $('build').hidden=!build;
@@ -101,7 +115,10 @@ window.LernweltExercises=(()=>{
   }
   function renderFeedback(){
    const item=currentItem(),state=currentState();
-   if(state.solved){
+   if(item.memorize&&!state.answersVisible){
+    $('feedback').textContent='Merke dir die Reihe. Klicke danach auf „Gemerkt – Antworten zeigen“.';
+    $('feedback').className='feedback exercise-feedback';
+   }else if(state.solved){
     $('feedback').textContent=`Richtig! ${item.explanation}`;
     $('feedback').className='feedback exercise-feedback success';
    }else if(state.attempts>0){
@@ -112,16 +129,64 @@ window.LernweltExercises=(()=>{
     $('feedback').className='feedback exercise-feedback';
    }
   }
+  function categorySolved(category){
+   const session=sessions.get(category.id);
+   return session?session.states.filter(state=>state.solved).length:0;
+  }
+  function renderCategories(){
+   $('category-view').hidden=false;$('game').hidden=true;$('welcome').hidden=false;$('category-back').hidden=true;
+   $('eyebrow').textContent=levelText(config.eyebrow,config.eyebrowByLevel);
+   $('title').textContent=levelText(config.title,config.titleByLevel);
+   $('intro').textContent=levelText(config.intro,config.introByLevel);
+   $('level').textContent=levelText(config.level,config.levelByLevel);
+   $('category-list').replaceChildren(...categories.map(category=>{
+    const solved=categorySolved(category),button=makeElement('button','category-option');
+    button.type='button';
+    button.setAttribute('aria-label',`${category.title}: ${solved} von ${category.items.length} Aufgaben gelöst. Kategorie öffnen`);
+    const text=makeElement('span','category-option-text');
+    text.append(
+     makeElement('span','category-option-title',category.title),
+     makeElement('span','category-option-description',category.description)
+    );
+    button.append(
+     makeElement('span','category-option-icon',category.icon),
+     text,
+     makeElement('span','category-option-progress',`${solved}/${category.items.length} gelöst`)
+    );
+    button.addEventListener('click',()=>selectCategory(category));
+    return button;
+   }));
+  }
+  function selectCategory(category){
+   activeCategory=category;items=category.items;
+   const session=sessions.get(category.id);
+   states=session?session.states:freshStates();index=session?session.index:0;
+   $('category-view').hidden=true;$('game').hidden=false;$('category-back').hidden=false;
+   $('eyebrow').textContent=category.eyebrow||category.title;
+   $('intro').textContent=category.description;
+   $('level').textContent=category.shortTitle||category.title;
+   render();
+  }
+  function showCategories(){
+   if(!activeCategory)return;
+   sessions.set(activeCategory.id,{states,index});
+   activeCategory=null;items=[];states=[];index=0;
+   clearTimeout(successTimer);audio.cancelSpeech();activeSpeech=false;
+   render();
+  }
   function render(){
    renderVersion++;clearTimeout(successTimer);
    audio.cancelSpeech();activeSpeech=false;
    $('success').hidden=true;
+   if(categories&&!activeCategory){renderCategories();return;}
+   $('category-view').hidden=true;$('game').hidden=false;$('welcome').hidden=false;$('category-back').hidden=!categories;
    const item=currentItem(),state=currentState();
    $('count').textContent=`${config.countNoun||'Aufgabe'} ${index+1} von ${items.length}`;
    $('emoji').textContent=item.emoji||config.mascot||'';
    $('prompt').textContent=item.prompt;
    const revealed=state.solved&&item.revealText;
-   const text=revealed||item.text||'';
+   const waiting=item.memorize&&!state.answersVisible;
+   const text=waiting?item.text:item.memorize&&!state.solved?'':revealed||item.text||'';
    $('text').textContent=text;
    $('text').hidden=!text;
    $('text').lang=language;
@@ -133,6 +198,7 @@ window.LernweltExercises=(()=>{
    $('prev').disabled=index===0;
    $('next').disabled=index===items.length-1;
    updateScore();updateProgress();updateCompletion();renderOptions();renderFeedback();updateAudioState(audio.isEnabled());
+   if(categories)sessions.set(activeCategory.id,{states,index});
   }
   function showSuccess(){
    $('success').textContent=config.successText||'★ Richtig!';
@@ -149,7 +215,7 @@ window.LernweltExercises=(()=>{
   }
   function answerChoice(option){
    const item=currentItem(),state=currentState();
-   if(state.solved||state.wrong.has(option))return;
+   if(state.solved||state.wrong.has(option)||item.memorize&&!state.answersVisible)return;
    audio.cancelSpeech();activeSpeech=false;
    if(option===item.correct){solve();return;}
    state.attempts++;state.wrong.add(option);render();
@@ -202,6 +268,12 @@ window.LernweltExercises=(()=>{
   });
   $('check').addEventListener('click',checkBuild);
   $('reset').addEventListener('click',()=>{currentState().selected=[];renderBuild();});
+  $('memorize').addEventListener('click',()=>{
+   const item=currentItem(),state=currentState();
+   if(!item||!item.memorize||state.answersVisible)return;
+   state.answersVisible=true;render();
+  });
+  $('category-back').addEventListener('click',showCategories);
   $('prev').addEventListener('click',()=>{if(index>0){index--;render();}});
   $('next').addEventListener('click',()=>{if(index<items.length-1){index++;render();}});
   $('restart').addEventListener('click',()=>{states=freshStates();index=0;render();});
