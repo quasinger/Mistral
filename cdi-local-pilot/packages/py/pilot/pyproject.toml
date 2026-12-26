@@ -1,0 +1,21 @@
+[project]
+name = "cdi-pilot"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "env",
+    "utils",
+    "mistralai>=3.6.0",
+    "pydantic>=2.14.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+env = { workspace = true }
+utils = { workspace = true }
+
+[tool.uv.build-backend]
+module-name = "cdi_pilot"
